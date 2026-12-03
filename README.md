@@ -13,17 +13,26 @@
 
 ## Board Renders & Copper Layer Views
 
-| Top 3D View | Bottom 3D View |
-| :---: | :---: |
-| ![Top 3D Render](DOCUMENTATION/3D_MODEL.jpeg) | ![Bottom 3D Render](DOCUMENTATION/bottom_view.png) |
+**Top 3D Render**
+![Top 3D Render](DOCUMENTATION/3D_MODEL.jpeg)
 
-| Composite PCB Layout | Top Signal & RF (`F.Cu`) |
-| :---: | :---: |
-| ![Whole Layout](DOCUMENTATION/WHOLE_LAYOUT.jpeg) | ![Top Copper](DOCUMENTATION/Fcu.jpeg) |
+**Bottom 3D Render**
+![Bottom 3D Render](DOCUMENTATION/bottom_view.png)
 
-| Inner Solid GND Plane (`In1.Cu`) | Inner Power & Routing (`In2.Cu`) | Bottom Layer (`B.Cu`) |
-| :---: | :---: | :---: |
-| ![Inner Layer 1](DOCUMENTATION/In1.jpeg) | ![Inner Layer 2](DOCUMENTATION/In2.jpeg) | ![Bottom Copper](DOCUMENTATION/Bcu.jpeg) |
+**Composite Multi-Layer PCB Layout**
+![Whole Layout](DOCUMENTATION/WHOLE_LAYOUT.jpeg)
+
+**Layer 1 — Top Signal, RF CPWG & Components (`F.Cu`)**
+![Top Copper](DOCUMENTATION/Fcu.jpeg)
+
+**Layer 2 — Solid Unbroken Reference Ground Plane (`In1.Cu`)**
+![Inner Layer 1](DOCUMENTATION/In1.jpeg)
+
+**Layer 3 — Domain-Isolated Power Rails & Low-Speed Signals (`In2.Cu`)**
+![Inner Layer 2](DOCUMENTATION/In2.jpeg)
+
+**Layer 4 — Bottom Ground Pour & Secondary Routing (`B.Cu`)**
+![Bottom Copper](DOCUMENTATION/Bcu.jpeg)
 
 ---
 
@@ -44,10 +53,10 @@ Fabricated using the **JLCPCB `JLC04161H-7628A`** controlled-impedance 4-layer s
 
 ### Calculated 50Ω Coplanar Waveguide (`CPWG`) Parameters
 * **Transmission Line Model:** Coplanar Single-Ended (`L1` Signal referenced to `L2` GND + `L1` Coplanar Ground Pour)
-* **Target Characteristic Impedance ($Z_0$):** `50.0 Ω` (`±0.5%` tolerance)
-* **RF Trace Width ($W$):** `0.4910 mm`
-* **Trace-to-Coplanar Ground Gap ($S$):** `0.5080 mm`
-* **Shielding:** Dense perimeter ground stitching vias along both sides of the RF path (`SX1262` $\rightarrow$ `0900FM15K0039` Balun $\rightarrow$ `PE4259` Switch $\rightarrow$ SMA Edge-Launch).
+* **Target Characteristic Impedance (`Z₀`):** `50.0 Ω` (`±0.5%` tolerance)
+* **RF Trace Width (`W`):** `0.4910 mm`
+* **Trace-to-Coplanar Ground Gap (`S`):** `0.5080 mm`
+* **Shielding:** Dense perimeter ground stitching vias along both sides of the RF path (`SX1262` → `0900FM15K0039` Balun → `PE4259` Switch → SMA Edge-Launch).
 
 ---
 
@@ -115,7 +124,7 @@ The complete 8-page schematic hierarchy is archived in [`REPORTATION/SCHEMATIC/L
 * **Key Details:**
   * **Transceiver (`U11` — Semtech `SX1262`):** Driven by a `32 MHz` TCXO (`Y2`), configured in high-efficiency DC-DC mode (`L3` 15 µH + `C36` 470 nF) with `VR_PA` decoupled by `C40` (`100 nF`) and `L4` (`27 nH` choke), `10 µF` rail decoupling (`C34`, `C37`), and `10 kΩ` pull-ups (`R25`, `R26`) on `RESET_LoRa` and `NSS`.
   * **Balun & RF Switch (`FL1` & `U10`):** Johanson **`0900FM15K0039`** integrated IPD balun/filter routes balanced RX (`RFI_N`/`RFI_P`) and single-ended TX (`RFO`) through `47 pF` DC-blocking caps (`C32`, `C33`) into a Peregrine **`PE4259`** SPDT RF switch.
-  * **RF Back-Coupling Filter:** Includes a dedicated **`R32` (`100 Ω`) + `C43` (`1 nF`)** RC low-pass filter ($f_c \approx 1.59\text{ MHz}$) right at `PE4259` `CTRL` to block `+22 dBm` `923 MHz` RF energy from coupling back into `SX1262` `DIO2`.
+  * **RF Back-Coupling Filter:** Includes a dedicated **`R32` (`100 Ω`) + `C43` (`1 nF`)** RC low-pass filter (`fc ≈ 1.59 MHz`) right at `PE4259` `CTRL` to block `+22 dBm` `923 MHz` RF energy from coupling back into `SX1262` `DIO2`.
   * **Antenna Output (`RF_FILTER`):** `47 pF` series DC block (`C35`) followed by a `Harmony Pi` matching footprint (`C38`, `L2` 0Ω jumper, `C39`) into the edge-launch SMA port `J8`.
 
 ---
@@ -142,9 +151,9 @@ The complete 8-page schematic hierarchy is archived in [`REPORTATION/SCHEMATIC/L
 
 ```text
 LoRa_Node_Gen2_Lite/
-├── DOCUMENTATION/                   # 3D renders, composite layout & per-layer copper views (Fcu, In1, In2, Bcu)
-├── PRODUCTION FILES/                # Fabrication Gerber ZIP, BOM, CPL positions, designators & IPC netlist
+├── DOCUMENTATION/        # 3D renders & copper layers (Fcu, In1, In2, Bcu)
+├── PRODUCTION FILES/     # Gerber ZIP, BOM, CPL, designators & IPC netlist
 ├── REPORTATION/
-│   ├── DATASHEET/                   # Official component datasheets & hardware integration manuals
-│   └── SCHEMATIC/                   # Full 8-sheet schematic PDF & per-sheet JPEG exports
+│   ├── DATASHEET/        # Official component datasheets & HIM manuals
+│   └── SCHEMATIC/        # Full 8-sheet schematic PDF & JPEG exports
 └── README.md
