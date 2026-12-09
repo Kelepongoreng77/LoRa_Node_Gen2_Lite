@@ -1,64 +1,119 @@
-# LoRa Node Gen 2 Lite — Rev 2.0
+<div align="center">
 
-**Hardware Design Manual & Datasheet** · **Revision 2.0 (Release / CAD snapshot 2026-12-09)** · **AS923-2, 920–923 MHz**
+<img src="DOCUMENTATIONS/BOARD_PREVIEW/SHOWCASE.png" width="820" alt="LoRa Node Gen 2 Lite Rev 2.0 — assembled PCB showcase">
+
+<h1>LoRa Node Gen 2 Lite</h1>
+
+<p><b>Hardware Design Manual &amp; Datasheet</b><br>
+Four-layer RP2040 + SX1262 LoRaWAN node · AS923-2 · 920–923 MHz · <b>Revision 2.0</b></p>
+
+</div>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/REV-2.0-2ea44f?style=flat-square" alt="Revision 2.0">
+  <img src="https://img.shields.io/badge/BAND-AS923--2%20%C2%B7%20920%E2%80%93923%20MHz-8250df?style=flat-square" alt="AS923-2 band">
+  <img src="https://img.shields.io/badge/PCB-4--layer%20%C2%B7%2090%C3%9770%20mm-0969da?style=flat-square" alt="4-layer 90 × 70 mm PCB">
+  <img src="https://img.shields.io/badge/RADIO-SX1262-d29922?style=flat-square" alt="SX1262 radio">
+  <img src="https://img.shields.io/badge/MCU-RP2040-1f6feb?style=flat-square" alt="RP2040 MCU">
+  <img src="https://img.shields.io/badge/KiCad-10-0b5fff?style=flat-square" alt="KiCad 10">
+  <img src="https://img.shields.io/badge/ECO-VERIFIED-2ea44f?style=flat-square" alt="ECO verified">
+</p>
+
+<p align="center">
+  <a href="REPORTATIONS/SCHEMATIC/LoRa_Node_GEN2.pdf"><b>Schematic PDF</b></a> ·
+  <a href="KICAD_ARCHIVES/"><b>KiCad Project</b></a> ·
+  <a href="PRODUCTION_FILES/"><b>Production Files</b></a> ·
+  <a href="REPORTATIONS/DATASHEET/"><b>Datasheets</b></a> ·
+  <a href="REPORTATIONS/REVISION/Functional%20Review%20%28A%E2%80%93E%29_REV1_REVIEW.pdf"><b>Rev 1.0 Audit</b></a>
+</p>
+
+**LoRa Node Gen 2 Lite** is a compact, four-layer sub-GHz sensor/actuator node built around the RP2040 dual-core Cortex-M0+ MCU. A Semtech **SX1262** transceiver is coupled through a Johanson `0900FM15K0039` integrated balun/filter and a PE4259-class SPDT switch to a 50 Ω coplanar-waveguide feed and an SMA antenna connector. A u-blox NEO-6M supplies GNSS position and a 1 PPS timing edge directly to the RP2040. Power is derived from a single-cell LiPo and a USB-C input through the TI BQ25601 NVDC power-path charger, then distributed across three galvanically decoupled 3.3 V rails so that radio transmit current, GNSS acquisition current and digital switching noise do not share a common local return.
+
+> [!IMPORTANT]
+> **Fabrication gate — re-export the production package.** The KiCad source is final (PCB saved 2026-12-09), but `PRODUCTION_FILES/` and `REPORTATIONS/CHECKER/` were generated **2026-12-08**, before the J6/J7 pad-net, ENIG and RF netclass edits. Re-export **Gerbers, CPL and BOM**, and re-run **DRC/ERC** in KiCad 10 before ordering. The stored results are expected to hold — 0 DRC violations, 0 unconnected pads, 0 ERC errors (2 excluded power-flag warnings) — but the reports themselves are stale.
+
+---
+
+## Jump To
+
+| General | Technical |
+|---|---|
+| [At a Glance](#glance) | [4 · Interfaces & Pinouts](#interfaces) |
+| [Executive Overview](#overview) | [5 · ECO Changelog — Rev 1.0 → Rev 2.0](#eco) |
+| [1 · Electrical Specifications & Power](#specs) | [6 · Firmware & Manufacturing](#firmware) |
+| [2 · Stackup & 50 Ω CPWG](#stackup) | [7 · Visual Assets & Datasheets](#assets) |
+| [3 · Schematic Walkthrough](#schematic) | [8 · Document Control](#control) |
+| [Appendix A · Full BOM](#bom) | [Appendix B · Open Items](#open) |
+
+---
+
+<a name="glance"></a>
+## At a Glance
 
 | Parameter | Value |
 |---|---|
-| Formal project name | `LoRa_Node_GEN2_LITE` (design-entry title `LoRa_Node_GEN2_LAYOUT`) |
-| Hardware revision | **Rev 2.0** (`(rev "2")` in every schematic and in the PCB title block) |
-| Target band / profile | **920–923 MHz**, LoRaWAN **AS923-2** (Johanson IPD passband 862–928 MHz) |
-| PCB | 4 layer, **90.0 × 70.0 mm**, 3 mm corner radius, finished thickness **1.6132 mm** (JLC stack code `JLC04161H-3313A`, nominal 1.58 mm ±10 %) |
-| Design architecture | RP2040 host · **SX1262** sub-GHz radio · u-blox NEO-6M GNSS/1PPS · BQ25601 NVDC charger · three isolated 3.3 V domains |
-| Design authority | Maulana Farizki; independent pre-fab audit *Functional Review (A–E)_REV1_REVIEW* |
-| Review status | Rev 1.0: **FAIL** → Rev 2.0: **ECO VERIFIED** · B1–B4 and C1–C9/D10 all closed in CAD · DRC report on file: **0 violations, 0 unconnected pads** · ERC: **0 errors** (2 excluded power-flag warnings) |
-| CAD | KiCad 10 (`version 20260306` schematics, `version 20260206` PCB); latest schematic/PDF/JPEG exports dated **2026-12-09** |
+| **Project** | `LoRa_Node_GEN2_LITE` · design-entry title `LoRa_Node_GEN2_LAYOUT` |
+| **Revision / date** | **Rev 2.0** · 2026-12-09 · `(rev "2")` in every schematic and PCB title block |
+| **RF band** | **920–923 MHz**, LoRaWAN **AS923-2** · Johanson IPD passband 862–928 MHz |
+| **Board** | **90.0 × 70.0 mm**, 4 layer, 3 mm corner radius, finished thickness **1.6132 mm** |
+| **Stackup** | `JLC04161H-3313A` · 3313 prepreg / FR-4 core · 1 oz outer, ½ oz inner · **ENIG** |
+| **Compute** | RP2040 (dual Cortex-M0+, 133 MHz) + W25Q128 128 Mbit QSPI flash |
+| **Radio** | **SX1262** + Johanson `0900FM15K0039` IPD + PE4259 SPDT · up to **+22 dBm** |
+| **GNSS** | u-blox NEO-6M · 1 PPS → GPIO11 · active-antenna bias tee |
+| **Power** | USB-C → BQ25601 NVDC charger → 1S LiPo; three isolated 3.3 V LDO rails |
+| **Field I/O** | PCF8574 8-bit digital + ADS1115 16-bit ADC on pluggable 2.54 mm terminals |
+| **Display** | 0.96″ 3.3 V I²C OLED on 1×04 header/socket pair (`J3`/`J4`) |
+| **BOM** | **72 lines · 128 BOM placements · 64 unique LCSC codes** (CPL adds 4 mounting holes) |
+| **CAD** | KiCad 10 · schematics `20260306` · PCB `20260206` |
+| **Design authority** | Maulana Farizki · independent audit *Functional Review (A–E)_REV1_REVIEW* |
 
-> **Re-verification note.** The DRC/ERC reports stored in `REPORTATIONS/CHECKER/` are dated 2026-12-08 and predate the 2026-12-09 CAD corrections (RF connector nets, ENIG finish, netclass and review-text edits). Re-run both checks once in the final KiCad session before fabrication. The recorded results (0 DRC violations, 0 ERC errors) are expected to hold, but the reports themselves are stale.
+| Release status | State |
+|---|---|
+| Design / ECO | ✅ Rev 2.0 — B1–B4 and C1–C9/D10 all closed in CAD |
+| DRC / ERC | ⚠️ Stored reports pass (2026-12-08) but predate the final PCB edits — re-run |
+| Gerber / CPL | ⚠️ 2026-12-08 exports — re-export from the final PCB |
+| BOM | ✅ All 72 lines carry LCSC codes · ⚠️ 7 lines need footprint approval before ordering |
 
 ---
 
+<a name="overview"></a>
 ## Executive Overview
 
-LoRa Node Gen 2 Lite is a compact, four-layer sub-GHz sensor/actuator node built around the RP2040 dual-core Cortex-M0+ MCU. A Semtech **SX1262** LoRa transceiver is coupled through a Johanson `0900FM15K0039` integrated passive balun/filter and a PE4259-class SPDT switch to a 50 Ω coplanar-waveguide feed and an SMA antenna connector. A u-blox NEO-6M supplies GNSS position and a 1 PPS timing edge directly to the RP2040. Power is derived from a single-cell LiPo and a USB-C input through the TI BQ25601 NVDC power-path charger, then distributed across three galvanically decoupled 3.3 V rails so that radio transmit current, GNSS acquisition current and digital switching noise do not share a common local return. Field I/O is brought to pluggable 2.54 mm screw terminals, and a standard 0.96″ 3.3 V I²C OLED can be fitted through a 1×04 header/socket pair.
+### What is on the board
 
-### 3D PCB Preview — Top and Bottom
+| Subsystem | Implementation |
+|---|---|
+| **Compute & storage** | RP2040 (LQFN-56) with 12 MHz crystal `Y1`; 128 Mbit W25Q128 QSPI flash `U9` with 27 Ω source termination on all six QSPI signals; BOOTSEL on `QSPI_SS` (pin 56) through `R16` 1 kΩ; `RUN` reset button and SWD test pads `TP7`/`TP8`. |
+| **Sub-GHz radio** | SX1262 QFN-24 on a dedicated `RF_3.3V` rail; Johanson `0900FM15K0039` integrated balun/filter; PE4259-class SPDT; 0.35 mm CPWG feed; SMA `J6`; DC-DC inductor `L3` and passive 32 MHz crystal `Y2`. |
+| **GNSS** | u-blox NEO-6M on `GNSS_3.3V`; UART to GPIO8/9 through 510 Ω; `TIMEPULSE` direct to GPIO11; parallel LED branch; AO3401A active-antenna bias tee controlled by shared `ANTOFF`. |
+| **Power** | USB-C 16P input with 5.1 kΩ CC resistors and SMBJ5.0A/USBLC6-class ESD protection; TI BQ25601 NVDC charger with 1 µH buck inductor `L1`; 1S LiPo on JST-PH; 10 kΩ/10 kΩ TS divider isolated from `+BATT`. |
+| **3.3 V rails** | `RF_3.3V` — TPS7A2033PDBVR (7 µV<sub>RMS</sub>, 95 dB PSRR); `MAIN_3.3V` — AP2112K-3.3; `GNSS_3.3V` — second AP2112K-3.3. Each output is ferrite-bead filtered (`FB2`–`FB4`). |
+| **Field I/O** | PCF8574T 8-bit I²C expander (`J2`, 1×10) and ADS1115 16-bit I²C ADC (`J5`, 1×5) on pluggable KF15EDGK-class screw terminals; common GND at both ends of the digital block. |
+| **Indicators** | SYS / LoRa / GNSS status LEDs `D6`–`D8` through 1 kΩ; charger `STAT` and `/PG` LEDs `D2`/`D1`. |
+| **Manufacturing** | Four-layer controlled-impedance stackup, assigned `RF50OHM_CPWG` netclass, official DNP handling and a live-verified 72-line LCSC BOM. Production exports exist but must be regenerated after the final PCB edit. |
 
-![3D PCB top assembly preview — LoRa Node Gen 2 Lite Rev 2.0](DOCUMENTATIONS/BOARD_PREVIEW/TOP_VIEW.png)
+### Board preview
 
-*Top assembly: LoRa RF section (upper left), GNSS module (upper right), RP2040/QSPI flash (centre), power and USB-C (lower left), field I/O terminals (right).*
+| Top assembly | Bottom assembly |
+|:---:|:---:|
+| <img src="DOCUMENTATIONS/BOARD_PREVIEW/TOP_VIEW.png" width="400" alt="Top assembly"> | <img src="DOCUMENTATIONS/BOARD_PREVIEW/BOTTOM_VIEW.png" width="400" alt="Bottom assembly"> |
+| <sub>LoRa RF upper left · GNSS upper right · RP2040/flash centre · power and USB-C lower left · field I/O right.</sub> | <sub>Continuous ground plane with via stitching · JST-PH battery footprint · through-hole terminal fields.</sub> |
 
-![3D PCB bottom assembly preview — LoRa Node Gen 2 Lite Rev 2.0](DOCUMENTATIONS/BOARD_PREVIEW/BOTTOM_VIEW.png)
-
-*Bottom assembly: continuous ground plane with via stitching, battery JST-PH footprint and through-hole terminal pin fields.*
-
-![Isometric enclosure / showcase view of the assembled PCB](DOCUMENTATIONS/BOARD_PREVIEW/SHOWCASE.png)
-
-### Key Features
-
-- **RP2040 dual-core MCU** (C2040, LQFN-56) at 12 MHz crystal `Y1`, 128 Mbit QSPI flash `U9` with 27 Ω source termination on all six QSPI signals.
-- **SX1262 sub-GHz transceiver** with up to **+22 dBm** TX, −137 dBm LoRa sensitivity (BW125/SF12, boosted), DC-DC inductor `L3` and passive 32 MHz crystal `Y2`.
-- **u-blox NEO-6M GNSS** with direct **TIMEPULSE (1 PPS) → GPIO11** routing and a parallel LED status branch; active-antenna bias tee controlled by `ANTOFF`.
-- **TI BQ25601 NVDC charger** with USB-C 16P input, 5.1 kΩ CC1/CC2 resistors, SMBJ5.0A + USBLC6-class ESD protection and a 10 kΩ/10 kΩ JEITA-type TS divider isolated from `+BATT`.
-- **Three isolated 3.3 V rails:** `RF_3.3V` (TPS7A2033PDBVR, 7 µV<sub>RMS</sub>, 95 dB PSRR, 6.5 µA I<sub>Q</sub>), `MAIN_3.3V` (AP2112K-3.3) and `GNSS_3.3V` (second AP2112K-3.3), each ferrite-bead filtered (`FB2`/`FB3`/`FB4`).
-- **Field I/O expansion:** PCF8574T 8-bit I²C I/O expander and ADS1115 16-bit I²C ADC on pluggable `KF15EDGK`-class 2.54 mm screw terminals; common GND at both ends of the digital block.
-- **I²C OLED interface** on `J3`/`J4` (1×04 pin/socket, GND–VCC–SCL–SDA) for a 0.96″ 3.3 V SSD1306-class display.
-- **Serviceability:** BOOTSEL recovery on `QSPI_SS` (pin 56), independent `RUN` reset button and exposed SWD test pads `TP7`/`TP8`.
-- **Manufacturing ready:** controlled-impedance stackup with an assigned KiCad netclass, closed ECO checklist, complete Gerber/CPL/BOM exports and a live-verified 72-line LCSC BOM.
-
-> **Procurement notice.** The board is designed for the SX1262 IC and the LCSC BOM is filled with real, verified codes. Some catalogue entries are electrically plausible **equivalents rather than exact drop-ins** (notably `U10`, `U12`, `U2`, `FL1`, `L1`, `Q1`); they are flagged **MANUAL REVIEW** in Section 6.3 and must be approved against the land pattern before ordering.
+> **Procurement notice.** The board is designed for the **SX1262 IC** and the BOM is populated with real, live-checked LCSC codes. Several catalogue entries are electrically plausible **equivalents rather than exact drop-ins** — notably `U11`, `U12`, `U10`, `U2`, `FL1`, `L1` and `Q1`. They are flagged **MANUAL REVIEW** in [§6.3](#bom-status) and must be approved against the land pattern before ordering.
 
 ---
 
-## 1. Electrical Specifications & Power Architecture
+<a name="specs"></a>
+## 1 · Electrical Specifications & Power Architecture
 
 ### 1.1 Absolute Maximum Ratings
 
-Values below are extracted from the local datasheets in `REPORTATIONS/DATASHEET/`; AP2112K and passive ratings are from the live LCSC catalogue entry used for the BOM. Section 7.5 maps every figure to its source file, section and figure number.
+Values are extracted from the local datasheets in `REPORTATIONS/DATASHEET/`; AP2112K and passive ratings are from the LCSC catalogue entry used for the BOM. [§7.5](#datasheets) maps every figure to its source file, section and figure.
 
 | Symbol / parameter | Device | Absolute maximum | Recommended / nominal | Source |
 |---|---|---|---|---|
 | `VBUS` at USB-C / charger input | BQ25601 | **−2 V … +22 V** (22 V for ≤1 h at 25 °C) | **3.9 … 13.5 V**; design nominal 5 V | bq25601.pdf §8.1–8.3 |
-| `VBAT` / `BAT` pins 13–14 | BQ25601 + 1S LiPo | — (respect cell ABS limits) | Charge-voltage programmable **3.856 … 4.624 V** (32 mV steps, ±0.5 % at 4.208 V); cell nominal 3.7 V | bq25601.pdf §8.5 |
+| `VBAT` / `BAT` pins 13–14 | BQ25601 + 1S LiPo | — (respect cell ABS limits) | Charge voltage **3.856 … 4.624 V** (32 mV steps, ±0.5 % at 4.208 V); cell nominal 3.7 V | bq25601.pdf §8.5 |
 | `IBAT` fast charge | BQ25601 | — | **0 … 3000 mA** (60 mA steps; default 2040 mA) | bq25601.pdf §8.5 |
 | `REGN` LDO output | BQ25601 | — | **4.6–4.7 V @ 5 V<sub>IN</sub>, 20 mA**; 5.6–6 V @ 9 V<sub>IN</sub>, 40 mA | bq25601.pdf §8.5 |
 | `VDD` radio supply | SX1262 | **−0.5 … 3.9 V** | **1.8 … 3.7 V**; +22 dBm requires ≥3.3 V | SX1261.PDF Tables 3-1/3-2; AN1200.40 |
@@ -76,45 +131,38 @@ Values below are extracted from the local datasheets in `REPORTATIONS/DATASHEET/
 
 | Condition | Value | Notes |
 |---|---|---|
-| USB input | 5.0 V (USB 2.0 tolerance; charger accepts 3.9–13.5 V) | Default `PSEL` pull-up limits input current to 500 mA; firmware may raise IINDPM only with an adequate adapter and an L1 rated for it. |
+| USB input | 5.0 V (USB 2.0 tolerance; charger accepts 3.9–13.5 V) | Default `PSEL` pull-up limits input current to 500 mA; firmware may raise IINDPM only with an adequate adapter and an `L1` rated for it. |
 | Battery | Single-cell LiPo, 3.0–4.2 V, **with onboard PCM** | JST-PH polarity: `BT1.1 = +BATT`, `BT1.2 = GND`. |
 | Logic rails | `MAIN_3.3V`, `RF_3.3V`, `GNSS_3.3V` at **3.3 V ±1.5 %** | All three rails are post-ferrite-bead filtered. |
 | GPIO logic | 3.3 V LVCMOS (RP2040 IOVDD = 3.3 V) | Do not drive from 5 V sources. |
-| Board ambient / case | **−40 … +85 °C** system limit set by radio and GNSS; RP2040 datasheet specifies **case temperature −20 … +85 °C** | Derate +22 dBm TX duty cycle at high ambient. |
+| Board ambient / case | **−40 … +85 °C** system limit set by radio and GNSS; RP2040 case temperature **−20 … +85 °C** | Derate +22 dBm TX duty cycle at high ambient. |
 | ESD | RP2040 HBM 2 kV / CDM 500 V; SX126x HBM 2 kV / CDM 1 kV; PE4259 HBM 2 kV; TPS7A20 HBM ±2 kV / CDM ±750 V; Johanson IPD handled as ESD-sensitive | USB port additionally protected by SMBJ5.0A + USBLC6-class array. |
 
-### 1.3 Power Tree and Domain Isolation
+### 1.3 Power Tree
 
-```
- USB-C J1 (16P, A4/A9/B4/B9 = "USB")
-        │  R5/R6 5.1k CC1/CC2 → GND
-        ├── D3/D5 SMBJ5.0A (surge to GND)
-        ▼
-      FB1  ── D4 SS34 ──► global VBUS ──► U1 BQ25601 (VBUS pins 1/24)
-                                              │  NVDC power path
-                          BT1 1S LiPo ◄───────┤ BAT pins 13/14  (+BATT)
-                                              │  L1 1µH + C3 47nF (buck, SW pins 19/20)
-                                              ▼
-                                   SYS = V_OUTPUT_CHG (pins 15/16)
-                          C7/C11 22µF + C8/C12/C15 1µF, D5 TVS, TP1/3/4
-                                              │
-              ┌───────────────────────────────┼───────────────────────────────┐
-              ▼                               ▼                               ▼
-     U4 TPS7A2033PDBVR                U3 AP2112K-3.3                 U5 AP2112K-3.3
-     (IN+EN tied to SYS)              (IN+EN tied to SYS)            (IN+EN tied to SYS)
-              │ C14 100nF                    │ C9 100nF                      │ C17 100nF
-            FB3                            FB2                             FB4
-              ▼                               ▼                               ▼
-     RF_3.3V (C16)                  MAIN_3.3V (C10, TP2)            GNSS_3.3V (C18, TP6)
-     SX1262, IPD, U10               RP2040, W25Q128, PCF8574,      NEO-6M, antenna bias
-                                    ADS1115, LEDs, I²C header
+```mermaid
+flowchart LR
+  USB["USB-C J1<br/>5 V"] --> FB1["FB1<br/>bead"]
+  FB1 --> D4["D4<br/>SS34"]
+  D4 --> VBUS["VBUS"]
+  VBUS --> U1["U1 · BQ25601<br/>NVDC charger"]
+  BT1[("BT1 · 1S LiPo<br/>+BATT")] --> U1
+  U1 --> SYS["V_OUTPUT_CHG<br/>system rail"]
+  SYS --> U4["U4 · TPS7A2033"]
+  SYS --> U3["U3 · AP2112K-3.3"]
+  SYS --> U5["U5 · AP2112K-3.3"]
+  U4 --> FB3["FB3"] --> RF["RF_3.3V<br/>SX1262 · IPD · PE4259"]
+  U3 --> FB2["FB2"] --> MAIN["MAIN_3.3V<br/>RP2040 · flash · I/O"]
+  U5 --> FB4["FB4"] --> GNSS["GNSS_3.3V<br/>NEO-6M · bias tee"]
+  classDef rail fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#0f172a
+  class RF,MAIN,GNSS rail
 ```
 
 **Why three rails.** `RF_3.3V` feeds the SX1262 PA and the Johanson IPD; a 118 mA +22 dBm transmit pulse would otherwise modulate the MCU and GNSS supplies through shared impedance. The TPS7A2033 was selected for 7 µV<sub>RMS</sub> noise and 95 dB PSRR at 1 kHz, limiting phase-noise and spurious degradation. `MAIN_3.3V` carries the digitally noisy RP2040/flash/expander load; `GNSS_3.3V` is a separate AP2112K so that GNSS acquisition current (up to 47 mA typ, 67 mA max) cannot brown out the radio or MCU. `FB2`–`FB4` add high-frequency isolation between each LDO output and its rail; `FB1` isolates the USB connector from the charger input. The audit requires `FB1 ≥500 mA` and `FB2`–`FB4 ≥200 mA` with low DCR; the selected `BLM18AG601SN1D` is rated 500 mA at 380 mΩ typical.
 
 **NVDC detail.** With `PSEL` tied high through R7 (10 kΩ from REGN), the BQ25601 is a 500 mA input-current device. `V_OUTPUT_CHG` (SYS) feeds all three LDOs and follows the battery/NVDC regulation point. The TS pin uses a fixed 10 kΩ/10 kΩ divider (`REGN → R3 → TS(U1.11) → R4 → GND`) with no 103AT NTC fitted, so JEITA temperature derating is inactive. `/QON` is driven by SW1 for shipping mode.
 
-**Current budget (typical / maximum from local datasheets):**
+### 1.4 Current Budget
 
 | Load | Rail | Typical | Peak / note |
 |---|---|---:|---|
@@ -128,24 +176,24 @@ Values below are extracted from the local datasheets in `REPORTATIONS/DATASHEET/
 | LDO quiescent | all | 6.5 µA (U4) + ≈10 µA each (U3/U5) | — |
 | **Worst-case simultaneous** | — | ≈**210 mA** | +22 dBm TX + GNSS acquisition + MCU peak; budget transmit duty cycle if running from USB alone. |
 
-**External panel PSU / LDO isolation strategy.** Field actuators and external sensors are powered by an **external panel PSU/LDO**, not the node's internal rails. The node contributes only logic-level `INPUT.P0/P1`, `OUTPUT.P2…P7` and `ADC_0…ADC_3` signals plus a **common GND reference** (J2 pins 1 and 10, J5 pin 3). This keeps solenoid/motor inrush, inductive kick and long-cable common-mode current out of the RF and GNSS domains; a single shared ground at the panel prevents a floating interface while the internal LDOs stay isolated from the actuator supply. Size the external PSU for the field load and tie its ground at one point to the terminal-block GND to avoid ground loops.
+### 1.5 External Panel PSU / LDO Isolation
+
+Field actuators and external sensors are powered by an **external panel PSU/LDO**, not the node's internal rails. The node contributes only logic-level `INPUT.P0/P1`, `OUTPUT.P2…P7` and `ADC_0…ADC_3` signals plus a **common GND reference** (J2 pins 1 and 10, J5 pin 3). This keeps solenoid/motor inrush, inductive kick and long-cable common-mode current out of the RF and GNSS domains; a single shared ground at the panel prevents a floating interface while the internal LDOs stay isolated from the actuator supply. Size the external PSU for the field load and tie its ground at one point to the terminal-block GND to avoid ground loops.
 
 ---
 
-## 2. Four-Layer Stackup and 50 Ω CPWG Engineering
+<a name="stackup"></a>
+## 2 · Four-Layer Stackup & 50 Ω CPWG
 
-![JLCPCB controlled-impedance calculator for JLC04161H-3313A](DOCUMENTATIONS/CALCULATION_ETC/JLCPCB_STACKUP.png)
-
-*JLCPCB controlled-impedance calculator: `JLC04161H-3313A`, coplanar single-ended on L1 referenced to L2, 50 Ω, trace width 0.3487 mm, spacing 0.5080 mm.*
-
-![KiCad physical stackup editor showing 3313 prepreg and FR-4 core](DOCUMENTATIONS/CALCULATION_ETC/KICAD_STACKUP.png)
-
-*KiCad physical stackup: four copper layers, dual 3313 prepregs (εr 4.1), FR-4 core (εr 4.6), 1.6132 mm total.*
+| JLCPCB controlled-impedance calculator | KiCad physical stackup |
+|:---:|:---:|
+| <img src="DOCUMENTATIONS/CALCULATION_ETC/JLCPCB_STACKUP.png" width="430" alt="JLCPCB impedance calculator"> | <img src="DOCUMENTATIONS/CALCULATION_ETC/KICAD_STACKUP.png" width="430" alt="KiCad stackup editor"> |
+| <sub>`JLC04161H-3313A`, coplanar single-ended on L1 referenced to L2: 50 Ω, W 0.3487 mm, S 0.5080 mm.</sub> | <sub>Four copper layers, dual 3313 prepregs (εr 4.1), FR-4 core (εr 4.6), 1.6132 mm total.</sub> |
 
 ### 2.1 Layer Stackup Table
 
 | Layer | Type | Material | εr | tan δ | Thickness (mm) | Function |
-|---|---|---|---:|---:|---:|---|
+|---|---|---:|---:|---:|---:|---|
 | F.Mask | Top solder mask | — | — | — | 0.0175 | — |
 | **L1 / F.Cu** | Copper, 1 oz | — | — | — | **0.0350** | Signal + **RF CPWG** + components |
 | Dielectric 1 | Prepreg | **3313** (RC57 %, 4.2 mil ×2 = 8.4 mil) | **4.1** | 0.02 | **0.2064** (0.1070 + 0.0994) | RF dielectric to L2 |
@@ -171,27 +219,39 @@ Rev 1.0 used `7628` prepreg (0.2104 mm, εr 4.4) for a 1.600 mm board; Rev 2.0 m
 | Copper | 1 oz outer (0.035 mm), ½ oz inner | KiCad stackup |
 | Impedance tolerance | ±0.5 % entered in calculator; fab tolerance to be confirmed with JLC | JLCPCB calculator |
 
-![Actual CPWG RF trace and ground-pour clearance on L1](DOCUMENTATIONS/CALCULATION_ETC/ACTUAL_CPWG_ON_THE_PCB.png)
+| Actual CPWG on L1 | Routed 0.35 mm RF track |
+|:---:|:---:|
+| <img src="DOCUMENTATIONS/CALCULATION_ETC/ACTUAL_CPWG_ON_THE_PCB.png" width="430" alt="CPWG geometry on PCB"> | <img src="DOCUMENTATIONS/CALCULATION_ETC/ACTUAL_TRACES_ON_THE_PCB.png" width="430" alt="0.35 mm RF track property"> |
+| <sub>The 0.35 mm trace is routed over the continuous L2 ground reference with a clearance cut in the L1 ground pour.</sub> | <sub>Track properties confirm 0.35 mm width on the antenna path.</sub> |
 
-*Actual RF geometry: the 0.35 mm trace is routed over the continuous L2 ground reference with a clearance cut in the L1 ground pour.*
+<img src="DOCUMENTATIONS/CALCULATION_ETC/VIAS_STICHING.png" width="720" alt="Ground via stitching around the RF section">
 
-![Routed 0.35 mm RF track property on the antenna net](DOCUMENTATIONS/CALCULATION_ETC/ACTUAL_TRACES_ON_THE_PCB.png)
+*Ground-via fence tying the L1 RF pour to L2. Johanson AN101 states that GND via placement plays a significant role in the harmonic filtering of the IPD and recommends 0.2 mm GND vias. The KiCad ground zones use 0.5 mm clearance, 0.25 mm minimum width and solid pad connections.*
 
-*PCB editor track properties confirm a 0.35 mm width on the antenna path.*
+**Impedance controlled in CAD.** The project defines a netclass **`RF50OHM_CPWG`** — 0.35 mm track, 0.5 mm clearance, 0.6/0.3 mm vias — assigned to eight RF nets: `ANT`, `RFO_TX`, `RF_P`, `RF_N`, `RF1_PATH`, `RF2_PATH`, `Net-(J6-In)` and `Net-(J7-In)`. The fab calculator's finer 0.3487/0.5080 mm values remain the controlled-impedance target; specify them explicitly in the JLC/PCBWay order.
 
-![GND copper-zone properties used for the stitched RF ground reference](DOCUMENTATIONS/CALCULATION_ETC/VIAS_STICHING.png)
+**RF chain.** `U11` RFO (pin 23) feeds `FL1` pin 1; `L4` 47 nH feeds `VR_PA` (pin 24) with C40/C41 decoupling. `FL1` integrates the TX match, RX LNA match and harmonic filter (TX IL 1.1 dB typ, RX IL 1.5 dB typ, ≥10 dB return loss, ≥40 dB at the 3rd harmonic). Its `SW_RFI`/`SW_RFO` outputs pass through C32/C33 47 pF to the PE4259-class switch; DIO2 controls the switch through R27 100 Ω, and RFC follows `ANT → C35 → L2 (0 Ω) → J6`.
 
-**Via stitching and grounding.** The RF region is enclosed by a ground-via fence tying L1 ground pour to L2; Johanson AN101 states that *"GND via placement plays a significant role in the harmonic filtering"* of the IPD and recommends 0.2 mm GND vias. The KiCad ground zones use 0.5 mm clearance, 0.25 mm minimum width and solid pad connections.
-
-**Impedance controlled in CAD.** The refreshed project defines a netclass **`RF50OHM_CPWG`** (0.35 mm track, 0.5 mm clearance, 0.6/0.3 mm vias) assigned to eight RF nets: `ANT`, `RFO_TX`, `RF_P`, `RF_N`, `RF1_PATH`, `RF2_PATH`, `Net-(J6-In)` and `Net-(J7-In)`. The fab calculator's finer 0.3487/0.5080 mm values remain the controlled-impedance target; specify them explicitly in the JLC/PCBWay order.
-
-**RF chain.** `U11` RFO (pin 23) feeds `FL1` pin 1; `L4` 47 nH feeds `VR_PA` (pin 24) with C40/C41 decoupling. `FL1` integrates the TX match, RX LNA match and harmonic filter (TX IL 1.1 dB typ, RX IL 1.5 dB typ, ≥10 dB return loss, ≥40 dB at the 3rd harmonic). Its `SW_RFI`/`SW_RFO` outputs pass through C32/C33 47 pF to the PE4259-class switch; DIO2 controls the switch through R27 100 Ω, and RFC follows `ANT → C35 → L2 (0 Ω) → J6`. **C38/C39 (47 pF) are officially DNP** — leaving them fitted would place ≈1.8 Ω shunt at 922 MHz and cost ≈22 dB.
+> [!NOTE]
+> **C38 / C39 are officially DNP.** These 47 pF shunt capacitors carry `dnp yes` in the schematic and `exclude_from_bom` / `exclude_from_pos_files` in the PCB. Fitting them would place ≈1.8 Ω to ground at 922 MHz and cost ≈22 dB of link budget. They are absent from the BOM and CPL — do not populate them.
 
 ---
 
-## 3. Sheet-by-Sheet Schematic Walkthrough
+<a name="schematic"></a>
+## 3 · Schematic Walkthrough
 
-The hierarchy is `LoRa_Node_GEN2.kicad_sch` (TITLE_HEADER) → `RESULT_&_REVIEW.kicad_sch` and `BLOCK_DIAGRAM.kicad_sch` → five functional sheets. Full PCB net names carry the prefix `/BLOCK_DIAGRAM/<SheetName>/`. The eight rendered pages in `REPORTATIONS/SCHEMATIC/LoRa_Node_GEN2_jpeg/` were regenerated on 2026-12-09 and map one-to-one to the sheets below.
+```mermaid
+flowchart TD
+  ROOT["TITLE_HEADER<br/>page 1"] --> REVIEW["RESULT &amp; REVIEW<br/>page 2"]
+  ROOT --> BLOCK["BLOCK_DIAGRAM<br/>page 3"]
+  BLOCK --> CHG["USB_DATA &amp; CHARGER<br/>page 4"]
+  BLOCK --> REG["REGULATOR<br/>page 5"]
+  BLOCK --> MCU["MCU_Storage_IO<br/>page 6"]
+  BLOCK --> LORA["LoRa_Communication<br/>page 7"]
+  BLOCK --> GNSS["GNSS &amp; GPS<br/>page 8"]
+```
+
+Full PCB net names carry the prefix `/BLOCK_DIAGRAM/<SheetName>/`. The eight rendered pages in `REPORTATIONS/SCHEMATIC/LoRa_Node_GEN2_jpeg/` were regenerated on 2026-12-09 and map one-to-one to the sheets below.
 
 ### 3.1 Sheet 1 — `TITLE_HEADER` (Project Index & Revision Baseline)
 
@@ -207,12 +267,12 @@ This sheet is the engineering release record:
 
 - **Architecture summary:** eight sheets, NVDC charger with 10 kΩ/10 kΩ TS divider, three isolated 3.3 V rails, RP2040 + W25Q128 with 27 Ω termination, SX1262 + Johanson IPD + PE4259 CPWG front end, NEO-6M with AO3401A `ANTOFF` bias tee.
 - **Rev 1.0 confirmed failures** (historical): TS tied to `+BATT` (charge stops ≈3.4 V, 0.37–0.42 mA parasitic drain); C38/C39 shunting the 922 MHz path (≈22 dB loss); SW2 on GPIO0 instead of `QSPI_SS`; series LED D9 blocking 1 PPS.
-- **Rev 2.0 ECO resolutions** and checklist C1–C9/D10 — all now closed, including the corrected designators (`R3/R4`, `R34`, `L4 = 47 nH`), the fitted `R16 = 1 kΩ`, the verified OLED pin order (C5) and the firmware/fabrication guards reproduced in Section 6.
+- **Rev 2.0 ECO resolutions** and checklist C1–C9/D10 — all closed, including the corrected designators (`R3/R4`, `R34`, `L4 = 47 nH`), the fitted `R16 = 1 kΩ`, the verified OLED pin order (C5) and the firmware/fabrication guards reproduced in Section 6.
 - Sign-off items: ERC, datasheet pinout cross-check, 0-error DRC and five-board prototype bring-up.
 
 The original audit remains as `REPORTATIONS/REVISION/Functional Review (A–E)_REV1_REVIEW.pdf`.
 
-### 3.3 Sheet 3 — `BLOCK_DIAGRAM` (Top-Level Inter-Domain Hierarchy & Buses)
+### 3.3 Sheet 3 — `BLOCK_DIAGRAM` (Top-Level Hierarchy & Buses)
 
 ![Sheet 3 — BLOCK_DIAGRAM top-level hierarchy](REPORTATIONS/SCHEMATIC/LoRa_Node_GEN2_jpeg/LoRa_Node_GEN2_page-0003.jpg)
 
@@ -276,9 +336,10 @@ Bulk capacitance on `V_OUTPUT_CHG` is C7/C11/C13 (22 µF) plus C8/C12/C15 (1 µF
 
 ---
 
-## 4. Hardware Interfaces, Connectors and Pinouts
+<a name="interfaces"></a>
+## 4 · Interfaces, Connectors & Pinouts
 
-### 4.1 RP2040 GPIO & Peripheral Allocation Matrix
+### 4.1 RP2040 GPIO & Peripheral Allocation
 
 Full PCB net names prefix `/BLOCK_DIAGRAM/MCU_Storage_IO/` (or the destination sheet for cross-domain nets).
 
@@ -341,7 +402,8 @@ Full PCB net names prefix `/BLOCK_DIAGRAM/MCU_Storage_IO/` (or the destination s
 | 2 | `ADC_2` (AIN2) | 5 | `ADC_0` (AIN0) |
 | 3 | **GND (common)** | | |
 
-> The terminal blocks are through-hole and hand-soldered; configure unused PCF8574 pins as inputs at power-up to avoid driving external actuators during boot.
+> [!TIP]
+> The terminal blocks are through-hole and hand-soldered. Configure unused PCF8574 pins as inputs at power-up to avoid driving external actuators during boot.
 
 ### 4.3 I²C OLED Display Header (`J3` / `J4`)
 
@@ -366,29 +428,31 @@ Audit item **C5 is closed**: the embedded silkscreen label data decodes to the p
 | `TP7` / `TP8` | 1.0 × 1.0 mm pads | `SWCLK` (U6.24) / `SWDIO` (U6.25) |
 | `BT1` JST-PH 2P | Pin 1 | **`+BATT` (positive)** |
 | | Pin 2 | **GND** |
-| `J6` / `J7` SMA | Pin 1 / shell | RF centre (`Net-(J6-In)` / `Net-(J7-In)`) / GND — **nets assigned in the refreshed PCB** |
+| `J6` / `J7` SMA | Pin 1 / shell | RF centre (`Net-(J6-In)` / `Net-(J7-In)`) / GND — **nets assigned in the Rev 2.0 PCB** |
 
-> **JST-PH polarity warning.** `BT1` pin 1 is `+BATT`, pin 2 is GND; the silkscreen marks `+`/`−`. Reversing a JST-PH pack will destroy the BQ25601. Use a single-cell LiPo with integral PCM protection.
+> [!WARNING]
+> **JST-PH polarity.** `BT1` pin 1 is `+BATT`, pin 2 is GND; the silkscreen marks `+`/`−`. Reversing a JST-PH pack will destroy the BQ25601. Use a single-cell LiPo with integral PCM protection.
 
 ---
 
-## 5. Engineering Change Orders — Rev 1.0 versus Rev 2.0
+<a name="eco"></a>
+## 5 · ECO Changelog — Rev 1.0 → Rev 2.0
 
-### 5.1 Baseline Comparison Summary
+### 5.1 Baseline Comparison
 
 | Item | Rev 1.0 (2026-12-02) | Rev 2.0 (2026-12-09) |
 |---|---|---|
 | Audit result | **FAIL** (2 critical, 2 high) | **ECO VERIFIED**; B1–B4 and C1–C9/D10 closed |
 | Stackup | `JLC04161H-7628`, 7628 prepreg 0.2104 mm, εr 4.4, 1.600 mm | `JLC04161H-3313A`, 3313 prepreg 0.2064 mm, εr 4.1, **1.6132 mm** |
 | Field I/O | Pin headers/sockets 1×08 digital, 1×04 ADC, 1×04 display | Pluggable 2.54 mm screw terminals `J2` 1×10, `J5` 1×05 + OLED `J3`/`J4` |
-| DRC / netclasses | min clearance 0.0 mm, min track 0.2 mm, unused `RF50OHM_JLC`/`POWER` classes | min clearance 0.1 mm, min track 0.1 mm, 0.14 mm preset, Default + **`RF50OHM_CPWG`** class assigned to 8 RF nets |
+| DRC / netclasses | Min clearance 0.0 mm, min track 0.2 mm, unused `RF50OHM_JLC`/`POWER` classes | Min clearance 0.1 mm, min track 0.1 mm, 0.14 mm preset, Default + **`RF50OHM_CPWG`** class on 8 RF nets |
 | DNP handling | C38/C39 DNP in PCB but **exported as fitted** in BOM | `dnp + exclude_from_bom + exclude_from_pos_files`, absent from BOM and CPL |
 | RF connectors | Centre pad nets missing in exported PCB | `J6`/`J7` pad 1 assigned to `Net-(J6-In)` / `Net-(J7-In)` |
 | Surface finish | CAD `"None"` | **ENIG** |
 | Schematics | Plain sheets, plain text review | Hierarchical colour-coded boxes, revision/ECO log on root sheet, corrected designators |
 | BOM | Incomplete LCSC column, generic MPNs | All 72 lines populated with live-verified LCSC codes |
 
-### 5.2 Before vs. After Engineering Changelog
+### 5.2 Before vs. After
 
 | ECO | Before (Rev 1.0) | After (Rev 2.0, as implemented) | Status |
 |---|---|---|---|
@@ -396,13 +460,13 @@ Audit item **C5 is closed**: the embedded silkscreen label data decodes to the p
 | **B2 / ECO-02 — RF DNP lock** | C38/C39 47 pF were DNP only as a note; BOM exported them fitted. ≈1.8 Ω shunt at 922 MHz → ≈22 dB loss. | Official `dnp yes` in schematic + `exclude_from_pos_files/exclude_from_bom` in PCB; absent from BOM/CPL. `L2` 0 Ω fitted; `L4` 47 nH PA choke verified against AN101. | ✅ Closed |
 | **B3 / ECO-03 — BOOTSEL / RUN** | SW2 pulled GPIO0; C28 100 nF loaded `/CS`; no reset button or SWD pads. | SW2 → **R16 1 kΩ (fitted)** → `QSPI_SS` (U6.56); C28 moved to `MAIN_3.3V` decoupling; **SW3** added for `RUN` (U6.26); `TP7`/`TP8` expose SWD. | ✅ Closed |
 | **B4 / ECO-04 — GNSS 1PPS** | TIMEPULSE through reverse-biased series LED D9 and 510 Ω into GPIO11; no usable edge. | Direct `U12.3 → GPIO11 (U6.14)`; LED in **parallel** `TIMEPULSE → R34 510 Ω → D9 → GND` (≈2.7 mA). | ✅ Closed |
-| **Additional — stackup** | 7628/εr 4.4/1.600 mm | 3313/εr 4.1/1.6132 mm, `JLC04161H-3313A`, calculator captured | ✅ |
+| **Additional — stackup** | 7628 / εr 4.4 / 1.600 mm | 3313 / εr 4.1 / 1.6132 mm, `JLC04161H-3313A`, calculator captured | ✅ |
 | **Additional — connectors** | 1×08 digital and 1×04 ADC headers/sockets | KF15EDGK-class pluggable 2.54 mm screw terminals | ✅ |
 | **Additional — power** | I/O headers implicitly fed from board rails | External panel PSU/LDO for field loads; common GND via J2 pins 1/10, J5 pin 3 | ✅ |
 | **Additional — display** | Unspecified header order | 0.96″ 3.3 V I²C OLED; GND–VCC–SCL–SDA verified by netlist and silkscreen (C5 closed) | ✅ |
 | **Additional — documentation** | Plain hierarchical sheets | Colour-coded hierarchy, corrected ECO text in both review sheets, release date 2026-12-09 | ✅ |
 
-### 5.3 Resolved Documentation Items (refresh 2026-12-09)
+### 5.3 Resolved Documentation Items
 
 The earlier audit noted stale text that disagreed with the implemented circuit. All of it has now been reconciled in the CAD files:
 
@@ -415,24 +479,28 @@ The earlier audit noted stale text that disagreed with the implemented circuit. 
 | "Release 2026-12-06 / 12-07" | Unified to **2026-12-09** in both review sheets |
 | C5 shown [X] on page 1 / [ ] on page 2 | Both **closed [x]**, silkscreen order verified |
 | `U11` value SX1261 in PCB/BOM | Both now **SX1262IMLTRT** |
-| J6/J7 pad 1 unconnected in PCB | Nets assigned; Gerbers/CPL must be re-exported |
+| J6/J7 pad 1 unconnected in PCB | Nets assigned; **Gerbers/CPL still need re-export** |
 
-The cached library identifier `RF:SX1261IMLTRT` remains in the symbol cache; it is cosmetic — the instance value governs the BOM, and both are pin-compatible in QFN-24.
+> [!NOTE]
+> The cached library identifier `RF:SX1261IMLTRT` remains in the symbol cache. It is cosmetic — the instance value governs the BOM, and both devices are pin-compatible in QFN-24.
 
 ---
 
-## 6. Firmware Bring-Up Guards and Manufacturing Notes
+<a name="firmware"></a>
+## 6 · Firmware Bring-Up Guards & Manufacturing
 
 ### 6.1 Mandatory Firmware Rules
 
-1. **Passive crystal mode on the SX1262.** `Y2` is a 32 MHz **passive crystal with ≤±20 ppm tolerance**. Do **not** call `SetDIO3AsTCXOCtrl()` (opcode `0x97`): it switches XTA loading to 33.4 pF (`0x2F`) and enables the DIO3 TCXO supply, and the radio will not start. Configure XTA capacitance from the crystal load (11.3 pF at `0x00` as a starting point), leave DIO3 unused, and keep frequency error within the LoRaWAN ≈±30 ppm budget.
-2. **Single-driver rule on `ANTOFF`.** `GPIO13`, NEO-6M pin 17 and the AO3401A gate share this net. When the u-blox module controls the active antenna, put `GPIO13` in high-impedance input mode; never assert a conflicting MCU level.
-3. **Open-drain interrupt pull-ups.** PCF8574T `/INT` (GPIO14) and ADS1115 `ALERT/RDY` (GPIO15) are open-drain. External 10 kΩ pull-ups R19/R26 are fitted; also enable the RP2040 internal pull-ups as a power-up guard.
-4. **Non-blocking I²C OLED refresh.** Refresh the 0.96″ OLED from a timer/DMA worker at ≤100 kHz; never busy-wait on the display inside LoRa TX/RX or 1 PPS ISR paths.
-5. **1 PPS input.** Use `GPIO11` (physical pin 14), rising edge, with the NEO-6M default 100 ms pulse. Timestamp with a PIO program or low-latency IRQ; ignore the obsolete GPIO14 label in old Rev 1 notes.
-6. **BOOTSEL recovery.** Hold `QSPI_SS` (pin 56) low via SW2; firmware must not drive flash `/CS` during the boot window. Keep SWD pads `TP7`/`TP8` accessible.
-7. **Charger limits.** `PSEL` high limits USB input to 500 mA. Raising `ICHG`/`IINDPM` beyond ≈2 A requires confirming `L1` saturation current and thermal margin. The fixed 10 kΩ/10 kΩ TS divider has no NTC, so JEITA derating is inactive.
-8. **Battery safety.** Use a 1S LiPo with onboard PCM, observe JST-PH polarity, and use `QON`/SW1 for shipping mode. Never charge a cell without protection.
+> [!WARNING]
+> **Passive crystal mode on the SX1262.** `Y2` is a 32 MHz **passive crystal with ≤±20 ppm tolerance**. Do **not** call `SetDIO3AsTCXOCtrl()` (opcode `0x97`): it switches XTA loading to 33.4 pF (`0x2F`) and enables the DIO3 TCXO supply, and the radio will not start. Configure XTA capacitance from the crystal load (11.3 pF at `0x00` as a starting point), leave DIO3 unused, and keep frequency error within the LoRaWAN ≈±30 ppm budget.
+
+1. **Single-driver rule on `ANTOFF`.** `GPIO13`, NEO-6M pin 17 and the AO3401A gate share this net. When the u-blox module controls the active antenna, put `GPIO13` in high-impedance input mode; never assert a conflicting MCU level.
+2. **Open-drain interrupt pull-ups.** PCF8574T `/INT` (GPIO14) and ADS1115 `ALERT/RDY` (GPIO15) are open-drain. External 10 kΩ pull-ups R19/R26 are fitted; also enable the RP2040 internal pull-ups as a power-up guard.
+3. **Non-blocking I²C OLED refresh.** Refresh the 0.96″ OLED from a timer/DMA worker at ≤100 kHz; never busy-wait on the display inside LoRa TX/RX or 1 PPS ISR paths.
+4. **1 PPS input.** Use `GPIO11` (physical pin 14), rising edge, with the NEO-6M default 100 ms pulse. Timestamp with a PIO program or low-latency IRQ; ignore the obsolete GPIO14 label in old Rev 1 notes.
+5. **BOOTSEL recovery.** Hold `QSPI_SS` (pin 56) low via SW2; firmware must not drive flash `/CS` during the boot window. Keep SWD pads `TP7`/`TP8` accessible.
+6. **Charger limits.** `PSEL` high limits USB input to 500 mA. Raising `ICHG`/`IINDPM` beyond ≈2 A requires confirming `L1` saturation current and thermal margin. The fixed 10 kΩ/10 kΩ TS divider has no NTC, so JEITA derating is inactive.
+7. **Battery safety.** Use a 1S LiPo with onboard PCM, observe JST-PH polarity, and use `QON`/SW1 for shipping mode. Never charge a cell without protection.
 
 ### 6.2 JLCPCB / PCBWay Fabrication Settings
 
@@ -441,22 +509,23 @@ The cached library identifier `RF:SX1261IMLTRT` remains in the symbol cache; it 
 | Board / layers | 90 × 70 mm, **4 layers** (F.Cu / In1.Cu / In2.Cu / B.Cu) |
 | Stackup code | **`JLC04161H-3313A`** (3313 prepreg, FR-4 core), 1.58 mm nominal ±10 %, finished CAD 1.6132 mm |
 | Copper / finish | 1 oz outer, ½ oz inner; mask 0.0175 mm; **ENIG** surface finish (set in KiCad) |
-| Controlled impedance | **Yes** — 50 Ω CPWG on L1 referenced to L2, W = 0.3487 mm (CAD/netclass 0.35), S = 0.5080 mm, εr ≈ 4.1; `RF50OHM_CPWG` netclass assigned to 8 RF nets |
+| Controlled impedance | **Yes** — 50 Ω CPWG on L1 referenced to L2, W = 0.3487 mm (CAD/netclass 0.35), S = 0.5080 mm, εr ≈ 4.1; `RF50OHM_CPWG` netclass on 8 RF nets |
 | Clearance / track | Global min clearance 0.1 mm, min track 0.1 mm, 0.14 mm routing preset, via 0.6/0.3 mm |
-| DNP handling | `C38`, `C39` = **DNP / do not populate** (excluded from BOM and CPL); no other DNP parts in Rev 2.0 |
-| Gerbers | `PRODUCTION_FILES/LoRa_Node_GEN2_LAYOUT_2.zip` — re-export after the 2026-12-09 PCB edits (J6/J7 nets, ENIG) |
-| CPL | `PRODUCTION_FILES/positions.csv` (designator, mid-X/Y, rotation, layer) — re-export recommended |
-| Netlist | `PRODUCTION_FILES/netlist.ipc` (IPC-D-356) |
-| Pre-fab checks | Stored reports: 0 DRC violations, 0 unconnected pads, 0 ERC errors (2 excluded USB power-flag warnings). **Re-run DRC/ERC in KiCad after the final edits.** |
+| DNP handling | `C38`, `C39` = **DNP / do not populate** (excluded from BOM and CPL); no other DNP electrical parts in Rev 2.0 |
+| Gerbers | [`PRODUCTION_FILES/LoRa_Node_GEN2_LAYOUT_2.zip`](PRODUCTION_FILES/LoRa_Node_GEN2_LAYOUT_2.zip) — **re-export after the 2026-12-09 PCB edits** (J6/J7 nets, ENIG) |
+| CPL | [`PRODUCTION_FILES/positions.csv`](PRODUCTION_FILES/positions.csv) — 132 placements including 4 mounting holes; **re-export recommended** |
+| Netlist | [`PRODUCTION_FILES/netlist.ipc`](PRODUCTION_FILES/netlist.ipc) (IPC-D-356) |
+| Pre-fab checks | Stored reports: 0 DRC violations, 0 unconnected pads, 0 ERC errors (2 excluded USB power-flag warnings). **Re-run DRC/ERC after the final edits.** |
 | Battery | LiPo with PCM; verify JST-PH `+/−` silkscreen and cell polarity before first charge |
 
-### 6.3 BOM Procurement Status (Rev 2.0)
+<a name="bom-status"></a>
+### 6.3 BOM Procurement Status
 
-The original BOM is preserved at `PRODUCTION_FILES/bom.csv.bak`; the populated file is `PRODUCTION_FILES/bom.csv`. All **72 rows** retain their exact headers, order and formatting. Every LCSC code was resolved live through `https://jlcsearch.tscircuit.com/api/search?q=...` using designator value, MPN and footprint, with enforced constraints: `L1` ≥1.0 A (selected 5.2 A), `FB1–FB4` 500 mA (BLM18AG601SN1D, 380 mΩ), `Y1`/`Y2` 3225 with ±20 ppm or better. Standard resistors/capacitors use **JLCPCB Basic** parts to avoid extended feeder fees. `U11` now reads **SX1262IMLTRT**.
+The original BOM is preserved at [`PRODUCTION_FILES/bom.csv.bak`](PRODUCTION_FILES/bom.csv.bak); the populated file is [`PRODUCTION_FILES/bom.csv`](PRODUCTION_FILES/bom.csv). All **72 lines / 128 placements** retain their exact headers, order and formatting. Every LCSC code was resolved live through `jlcsearch.tscircuit.com` using designator value, MPN and footprint, with enforced constraints: `L1` ≥1.0 A (selected 5.2 A), `FB1–FB4` 500 mA (BLM18AG601SN1D, 380 mΩ), `Y1`/`Y2` 3225 with ±20 ppm or better. Standard resistors/capacitors use **JLCPCB Basic** parts to avoid extended feeder fees. `U11` now reads **SX1262IMLTRT**.
 
 | Designator(s) | Value / function | Selected LCSC | Class | Review flag |
 |---|---|---|---|---|
-| U1 | BQ25601 | C2859691 | Extended | Exact MPN, WQFN-24-EP(4x4) |
+| U1 | BQ25601 | C2859691 | Extended | Exact MPN, WQFN-24-EP(4×4) |
 | U4 | TPS7A2033PDBVR | C2862740 | Extended | Exact MPN; 7 µV<sub>RMS</sub>, 95 dB, 6.5 µA |
 | U6 | RP2040 | C2040 | Extended | Exact MPN |
 | U7 | PCF8574T | C7605 | Extended | Exact family, SOIC-16-300 mil |
@@ -475,22 +544,25 @@ The original BOM is preserved at `PRODUCTION_FILES/bom.csv.bak`; the populated f
 | BT1, J2–J5 | JST-PH and screw terminals | C173752, C918128, C2935910, C5144876, C918123 | Extended | **Through-hole / manual solder** |
 | TP1–TP8 | Test pads | C172771 | Extended | **Verify 1.5 mm / 1.0 mm pad geometry** |
 
-C38/C39 are **not assigned** a part number — officially DNP and excluded from the Rev 2.0 BOM and CPL.
+> [!CAUTION]
+> **This BOM is a priced sourcing draft, not an approved AVL.** `U11` (`C718839`) is an SX1262 **module**, not the QFN-24 IC on the board; `L1`, `U2`, `FL1`, `U10` and `U12` also need land-pattern verification. Approve or replace these lines before placing the order. `C38`/`C39` correctly have **no part number** — they are DNP and absent from the BOM/CPL.
 
-### 6.4 Remaining Open Items Before Volume Release
+### 6.4 Remaining Open Items
 
-1. Approve or replace the **manual-review BOM equivalents** (`U10`, `U11`, `U12`, `U2`, `FL1`, `L1`, `Q1`, switches, test points) with footprint-verified parts where drop-in alternatives exist.
-2. Re-export **Gerbers, CPL and BOM** from the 2026-12-09 KiCad project and re-run **DRC/ERC**; archive the fresh reports.
-3. Run the planned five-board prototype bring-up: USB enumeration, charge termination, +22 dBm TX spectrum, 1 PPS edge quality and GNSS acquisition.
-4. Keep the cached `RF:SX1261IMLTRT` library identifier in mind when updating symbol libraries — it is cosmetic but confusing in reviews.
+- [ ] Re-export **Gerbers, CPL and BOM** from the final 2026-12-09 KiCad project.
+- [ ] Re-run **DRC/ERC** and archive the fresh reports in `REPORTATIONS/CHECKER/`.
+- [ ] Approve or replace the **manual-review BOM equivalents** (`U10`, `U11`, `U12`, `U2`, `FL1`, `L1`, `Q1`, switches, test points).
+- [ ] Run the five-board prototype bring-up: USB enumeration, charge termination, +22 dBm TX spectrum, 1 PPS edge quality and GNSS acquisition.
+- [ ] Update the cached `RF:SX1261IMLTRT` library identifier when refreshing symbol libraries — cosmetic, but confusing in reviews.
 
 ---
 
-## 7. Visual Asset Manifest & Datasheet Reference Library
+<a name="assets"></a>
+## 7 · Visual Assets & Datasheet Library
 
 Every path below exists in this repository and can be used directly in Markdown.
 
-### 7.1 Board render assets
+### 7.1 Board Renders
 
 | Asset | Path |
 |---|---|
@@ -505,7 +577,18 @@ Every path below exists in this repository and can be used directly in Markdown.
 
 ![Full board layout render](DOCUMENTATIONS/BOARD_PREVIEW/WHOLE_LAYOUT.png)
 
-### 7.2 Stackup / RF calculation assets
+<details>
+<summary><b>Layer-by-layer copper renders — click to expand</b></summary>
+
+| F.Cu — signal + RF | In1.Cu — solid GND |
+|:---:|:---:|
+| <img src="DOCUMENTATIONS/BOARD_PREVIEW/Fcu.png" width="420" alt="F.Cu"> | <img src="DOCUMENTATIONS/BOARD_PREVIEW/In1.png" width="420" alt="In1.Cu"> |
+| **In2.Cu — power / GND** | **B.Cu — bottom signal / GND** |
+| <img src="DOCUMENTATIONS/BOARD_PREVIEW/In2.png" width="420" alt="In2.Cu"> | <img src="DOCUMENTATIONS/BOARD_PREVIEW/Bcu.png" width="420" alt="B.Cu"> |
+
+</details>
+
+### 7.2 Stackup / RF Calculation Assets
 
 | Asset | Path |
 |---|---|
@@ -515,7 +598,7 @@ Every path below exists in this repository and can be used directly in Markdown.
 | Routed 0.35 mm RF track | `DOCUMENTATIONS/CALCULATION_ETC/ACTUAL_TRACES_ON_THE_PCB.png` |
 | Ground via stitching | `DOCUMENTATIONS/CALCULATION_ETC/VIAS_STICHING.png` |
 
-### 7.3 Schematic sheet renders (Rev 2.0, regenerated 2026-12-09)
+### 7.3 Schematic Sheet Renders (Rev 2.0, regenerated 2026-12-09)
 
 | Sheet | Path |
 |---|---|
@@ -528,40 +611,72 @@ Every path below exists in this repository and can be used directly in Markdown.
 | 7 LoRa_Communication | `REPORTATIONS/SCHEMATIC/LoRa_Node_GEN2_jpeg/LoRa_Node_GEN2_page-0007.jpg` |
 | 8 GNSS & GPS | `REPORTATIONS/SCHEMATIC/LoRa_Node_GEN2_jpeg/LoRa_Node_GEN2_page-0008.jpg` |
 
-Vector source: `REPORTATIONS/SCHEMATIC/LoRa_Node_GEN2.pdf`; check logs: `REPORTATIONS/CHECKER/DRC.md`, `REPORTATIONS/CHECKER/ERC.md`; original audit: `REPORTATIONS/REVISION/Functional Review (A–E)_REV1_REVIEW.pdf`.
+Vector source: [`REPORTATIONS/SCHEMATIC/LoRa_Node_GEN2.pdf`](REPORTATIONS/SCHEMATIC/LoRa_Node_GEN2.pdf) (8 pages) · check logs: [`DRC.md`](REPORTATIONS/CHECKER/DRC.md), [`ERC.md`](REPORTATIONS/CHECKER/ERC.md) · original audit: [Functional Review (A–E)_REV1_REVIEW.pdf](REPORTATIONS/REVISION/Functional%20Review%20%28A%E2%80%93E%29_REV1_REVIEW.pdf).
 
-### 7.4 Rev 1.0 comparison assets
+### 7.4 Rev 1.0 Comparison Assets
+
+<details>
+<summary><b>Rev 1.0 archive — click to expand</b></summary>
 
 | Asset | Path |
 |---|---|
 | Rev 1.0 3D model | `PREVIOUS_VER_(REV_1)/LoRa_Node_GEN2_REV1/DOCUMENTATIONS_REV1/3D_MODEL_REV1.jpeg` |
 | Rev 1.0 bottom view | `PREVIOUS_VER_(REV_1)/LoRa_Node_GEN2_REV1/DOCUMENTATIONS_REV1/bottom_view_REV1.png` |
 | Rev 1.0 full layout | `PREVIOUS_VER_(REV_1)/LoRa_Node_GEN2_REV1/DOCUMENTATIONS_REV1/WHOLE_LAYOUT_REV1.jpeg` |
-| Rev 1.0 F.Cu / B.Cu / In1 / In2 | `PREVIOUS_VER_(REV_1)/LoRa_Node_GEN2_REV1/DOCUMENTATIONS_REV1/Fcu_REV1.jpeg`, `Bcu_REV1.jpeg`, `In1_REV1.jpeg`, `In2_REV1.jpeg` |
+| Rev 1.0 F.Cu | `PREVIOUS_VER_(REV_1)/LoRa_Node_GEN2_REV1/DOCUMENTATIONS_REV1/Fcu_REV1.jpeg` |
+| Rev 1.0 B.Cu | `PREVIOUS_VER_(REV_1)/LoRa_Node_GEN2_REV1/DOCUMENTATIONS_REV1/Bcu_REV1.jpeg` |
+| Rev 1.0 In1.Cu | `PREVIOUS_VER_(REV_1)/LoRa_Node_GEN2_REV1/DOCUMENTATIONS_REV1/In1_REV1.jpeg` |
+| Rev 1.0 In2.Cu | `PREVIOUS_VER_(REV_1)/LoRa_Node_GEN2_REV1/DOCUMENTATIONS_REV1/In2_REV1.jpeg` |
 | Rev 1.0 schematic pages 1–8 | `PREVIOUS_VER_(REV_1)/LoRa_Node_GEN2_REV1/REPORTATIONS_REV/SCHEMATIC/LoRa_Node_GEN2_jpeg_REV1/LoRa_Node_GEN2_REV1_page-0001.jpg` … `page-0008.jpg` |
 
 ![Rev 1.0 3D model for visual comparison with Rev 2.0](<PREVIOUS_VER_(REV_1)/LoRa_Node_GEN2_REV1/DOCUMENTATIONS_REV1/3D_MODEL_REV1.jpeg>)
 
-### 7.5 Datasheet Reference Library (text/figure citations, not embedded images)
+</details>
+
+### 7.5 Datasheet Reference Library
+
+<a name="datasheets"></a>
 
 | File in `REPORTATIONS/DATASHEET/` | Sections / figures cited in this manual |
 |---|---|
 | `RP2040.pdf` | Tables 627–635; pin map pp. 630–631; §2.9 (supplies), §4.1.2.8 (VBUS), current-consumption Table 635 |
 | `SX1261.PDF` | Tables 3-1…3-8 (abs max, operating, current, sensitivity, crystal); §4.1.3/4.1.4 (crystal vs TCXO); pin out p. 12 |
 | `Semtech SX1262 Application.pdf` (AN1200.40) | Reference design **E406V03A** p. 5 (PE4259 switch), p. 10 (4-layer thermal), p. 13 (TCXO guidance), pp. 17/19/21 (50 Ω matching) |
-| `bq25601.pdf` | §8.1–8.5 (limits, REGN, TS thresholds V<sub>T1</sub>=73.3 %), Figure 10-1 power-path topology, pin description p. 5–6 |
+| `bq25601.pdf` | §8.1–8.5 (limits, REGN, TS thresholds V<sub>T1</sub>=73.3 %), Figure 10-1 power-path topology, pin description pp. 5–6 |
 | `tps7a20.pdf` | §5.1–5.5 (abs max, recommended, ±1.5 % tolerance, 6.5 µA I<sub>Q</sub>, 95 dB PSRR, 7 µV<sub>RMS</sub>), package list p. 45 |
 | `NEO-6_DataSheet_(GPS.G6-HW-09005).pdf` | Tables 8–11 (TIMEPULSE pin 3, supplies, current), §1.13 antenna, §6.4 ESD precautions |
 | `LEA-NEO-MAX-6_HIM_(UBX-14054794)_1.pdf` | Table 15 p. 35 (TIMEPULSE pin 3), §2.6.5 p. 48 (active-antenna bias tee, Murata LQG15HS27NJ02), p. 43 (antenna current) |
-| `PE4259_Peregrine_Semiconductor.pdf` | Tables 1/3/4 (10–3000 MHz, 1.8–3.3 V, abs max), insertion loss/isolation vs frequency, pinout §6-lead SC-70 |
+| `PE4259_Peregrine_Semiconductor.pdf` | Tables 1/3/4 (10–3000 MHz, 1.8–3.3 V, abs max), insertion loss/isolation vs frequency, pinout 6-lead SC-70 |
 | `0900FM15K0039001E_rIWs6SY.pdf` | Passband 862–928 MHz, pinout p. 3, harmonic attenuation, 2 W max CW, layout notes p. 4 |
 | `Johanson_AN101.pdf` | IPD vs 15-component discrete match (p. 3), connection guidance p. 4, 50 Ω / GND-via layout rules p. 7 |
 
-Vendor figures are left in their original PDFs rather than re-embedded; the citations above point to the exact pages and figure numbers used for every specification in this manual.
+> [!NOTE]
+> Vendor figures stay in their original PDFs rather than being re-embedded. The citations above point to the exact pages, sections and figure numbers used for every specification in this manual. If you export key application figures later, they can be patched in without restructuring the document.
 
 ---
 
-## 8. Document Control
+<a name="control"></a>
+## 8 · Document Control
+
+### 8.1 Repository Map
+
+```text
+LoRa_Node_GEN2/
+├── KICAD_ARCHIVES/          KiCad 10 project: root sheet + 5 functional sheets + PCB + rules
+├── PRODUCTION_FILES/        Gerber ZIP, BOM, CPL, IPC-D-356 netlist, designators
+├── REPORTATIONS/
+│   ├── DATASHEET/           10 local vendor datasheets / application notes
+│   ├── SCHEMATIC/           Vector PDF + 8 JPEG page renders
+│   ├── CHECKER/             DRC.md, ERC.md
+│   └── REVISION/            Original Functional Review (A–E) Rev 1.0 audit
+├── DOCUMENTATIONS/
+│   ├── BOARD_PREVIEW/       3D previews and copper-layer renders
+│   └── CALCULATION_ETC/     Stackup, CPWG and via-stitching captures
+├── PREVIOUS_VER_(REV_1)/    Rev 1.0 design archive
+└── README.md                This manual
+```
+
+### 8.2 Document Register
 
 | Item | Location |
 |---|---|
@@ -573,4 +688,110 @@ Vendor figures are left in their original PDFs rather than re-embedded; the cita
 | Local component datasheets | `REPORTATIONS/DATASHEET/` |
 | This manual | `README.md` (repository root) |
 
-*End of document — LoRa Node Gen 2 Lite, Hardware Revision 2.0, refreshed 2026-12-09.*
+### 8.3 Revision History
+
+| Rev | Date | Status | Summary |
+|---|---|---|---|
+| 1.0 | 2026-12-02 | **FAIL** | First fabricated prototype; 2 critical + 2 high audit findings (TS divider, RF DNP, BOOTSEL, 1 PPS) |
+| 2.0 | 2026-12-09 | **ECO VERIFIED** | B1–B4 and C1–C9/D10 closed; 3313 stackup; screw terminals; SX1262; ENIG; RF netclass; 72-line LCSC BOM |
+
+<p align="center"><sub><b>LoRa Node Gen 2 Lite</b> · Hardware Revision 2.0 · 2026-12-09<br>
+Designed by <b>Maulana Farizki</b> · manual refreshed 2026-12-09</sub></p>
+
+---
+
+<a name="bom"></a>
+## Appendix A · Full Production BOM
+
+<details>
+<summary><b>72 lines · 128 BOM placements · 64 unique LCSC codes</b> — click to expand the complete BOM</summary>
+
+| Designators | Value | Qty | LCSC |
+|---|---|---:|---|
+| `BT1` | Battery_Single_Cell | 1 | [`C173752`](https://jlcpcb.com/partdetail/C173752) |
+| `C1` | 4.7uF | 1 | [`C1779`](https://jlcpcb.com/partdetail/C1779) |
+| `C10, C15, C18, C6, C8` | 1uF | 5 | [`C28323`](https://jlcpcb.com/partdetail/C28323) |
+| `C11, C13, C7` | 22uF | 3 | [`C12891`](https://jlcpcb.com/partdetail/C12891) |
+| `C12, C16` | 1uF | 2 | [`C15849`](https://jlcpcb.com/partdetail/C15849) |
+| `C14, C28, C29, C30, C4, C40, C41` | 100nF | 7 | [`C14663`](https://jlcpcb.com/partdetail/C14663) |
+| `C17, C43, C9` | 100nF | 3 | [`C49678`](https://jlcpcb.com/partdetail/C49678) |
+| `C19, C21, C23, C24` | 100nF | 4 | [`C1525`](https://jlcpcb.com/partdetail/C1525) |
+| `C2, C5` | 10uF | 2 | [`C15850`](https://jlcpcb.com/partdetail/C15850) |
+| `C20, C22` | 22pF | 2 | [`C1555`](https://jlcpcb.com/partdetail/C1555) |
+| `C25` | 10uF | 1 | [`C13585`](https://jlcpcb.com/partdetail/C13585) |
+| `C26, C27` | 4.7uF | 2 | [`C23733`](https://jlcpcb.com/partdetail/C23733) |
+| `C3` | 47nF | 1 | [`C53134`](https://jlcpcb.com/partdetail/C53134) |
+| `C31, C42` | 1nF | 2 | [`C1523`](https://jlcpcb.com/partdetail/C1523) |
+| `C32, C33, C35` | 47pF | 3 | [`C1567`](https://jlcpcb.com/partdetail/C1567) |
+| `C34, C37` | 10uF | 2 | [`C19702`](https://jlcpcb.com/partdetail/C19702) |
+| `C36` | 470nF | 1 | [`C1623`](https://jlcpcb.com/partdetail/C1623) |
+| `D1, D2` | LED | 2 | [`C84256`](https://jlcpcb.com/partdetail/C84256) |
+| `D3, D5` | SMBJ5.0A | 2 | [`C2925436`](https://jlcpcb.com/partdetail/C2925436) |
+| `D4` | SS34 | 1 | [`C8678`](https://jlcpcb.com/partdetail/C8678) |
+| `D6` | SYS | 1 | [`C2297`](https://jlcpcb.com/partdetail/C2297) |
+| `D7` | LoRa | 1 | [`C84256`](https://jlcpcb.com/partdetail/C84256) |
+| `D8` | GNSS | 1 | [`C2297`](https://jlcpcb.com/partdetail/C2297) |
+| `D9` | LED | 1 | [`C2286`](https://jlcpcb.com/partdetail/C2286) |
+| `FB1, FB2, FB3, FB4` | FerriteBead | 4 | [`C19330`](https://jlcpcb.com/partdetail/C19330) |
+| `FL1` | 0900FM15K0039 | 1 | [`C3305199`](https://jlcpcb.com/partdetail/C3305199) |
+| `J1` | USB_C_Receptacle_USB2.0_16P | 1 | [`C5184243`](https://jlcpcb.com/partdetail/C5184243) |
+| `J2` | Screw_Terminal_01x10 | 1 | [`C918128`](https://jlcpcb.com/partdetail/C918128) |
+| `J3` | DISPLAY_PINs | 1 | [`C2935910`](https://jlcpcb.com/partdetail/C2935910) |
+| `J4` | DISPLAY_SOCKETs | 1 | [`C5144876`](https://jlcpcb.com/partdetail/C5144876) |
+| `J5` | Screw_Terminal_01x05 | 1 | [`C918123`](https://jlcpcb.com/partdetail/C918123) |
+| `J6` | LoRa_Antenna | 1 | [`C5199907`](https://jlcpcb.com/partdetail/C5199907) |
+| `J7` | GNSS_Antenna | 1 | [`C5199907`](https://jlcpcb.com/partdetail/C5199907) |
+| `L1` | 1uH | 1 | [`C7497065`](https://jlcpcb.com/partdetail/C7497065) |
+| `L2` | 0Ω / JUMPER | 1 | [`C17168`](https://jlcpcb.com/partdetail/C17168) |
+| `L3` | 15uH | 1 | [`C486333`](https://jlcpcb.com/partdetail/C486333) |
+| `L4` | 47nH | 1 | [`C98076`](https://jlcpcb.com/partdetail/C98076) |
+| `L5` | 27nH | 1 | [`C12669`](https://jlcpcb.com/partdetail/C12669) |
+| `Q1` | AO3401A | 1 | [`C2938370`](https://jlcpcb.com/partdetail/C2938370) |
+| `R1, R2` | 2.2K | 2 | [`C4190`](https://jlcpcb.com/partdetail/C4190) |
+| `R10, R17, R18, R19, R26, R28, R29, R3, R4, R7` | 10K | 10 | [`C25804`](https://jlcpcb.com/partdetail/C25804) |
+| `R11, R12` | 27 | 2 | [`C403127`](https://jlcpcb.com/partdetail/C403127) |
+| `R13, R14` | 1K | 2 | [`C21190`](https://jlcpcb.com/partdetail/C21190) |
+| `R15` | 2K | 1 | [`C22975`](https://jlcpcb.com/partdetail/C22975) |
+| `R16` | 1K | 1 | [`C11702`](https://jlcpcb.com/partdetail/C11702) |
+| `R20, R21, R22, R23, R24, R25` | 27 | 6 | [`C5141043`](https://jlcpcb.com/partdetail/C5141043) |
+| `R27` | 100 | 1 | [`C25076`](https://jlcpcb.com/partdetail/C25076) |
+| `R30` | 10 | 1 | [`C25077`](https://jlcpcb.com/partdetail/C25077) |
+| `R31` | 100K | 1 | [`C149504`](https://jlcpcb.com/partdetail/C149504) |
+| `R32, R33, R34` | 510 | 3 | [`C23193`](https://jlcpcb.com/partdetail/C23193) |
+| `R5, R6` | 5.1K | 2 | [`C23186`](https://jlcpcb.com/partdetail/C23186) |
+| `R8, R9` | 10K | 2 | [`C25744`](https://jlcpcb.com/partdetail/C25744) |
+| `SW1` | RESET | 1 | [`C2837531`](https://jlcpcb.com/partdetail/C2837531) |
+| `SW2` | BOOTSEL | 1 | [`C2837531`](https://jlcpcb.com/partdetail/C2837531) |
+| `SW3` | RUN | 1 | [`C2837531`](https://jlcpcb.com/partdetail/C2837531) |
+| `TP1, TP3, TP4` | VDD | 3 | [`C172771`](https://jlcpcb.com/partdetail/C172771) |
+| `TP2, TP5, TP6` | 3.3V | 3 | [`C172771`](https://jlcpcb.com/partdetail/C172771) |
+| `TP7` | CLK | 1 | [`C172771`](https://jlcpcb.com/partdetail/C172771) |
+| `TP8` | DIO | 1 | [`C172771`](https://jlcpcb.com/partdetail/C172771) |
+| `U1` | BQ25601 | 1 | [`C2859691`](https://jlcpcb.com/partdetail/C2859691) |
+| `U10` | PE4259 | 1 | [`C558437`](https://jlcpcb.com/partdetail/C558437) |
+| `U11` | SX1262IMLTRT | 1 | [`C718839`](https://jlcpcb.com/partdetail/C718839) |
+| `U12` | NEO-6M-GPS | 1 | [`C6330769`](https://jlcpcb.com/partdetail/C6330769) |
+| `U2` | USBLC6-2SC6 | 1 | [`C316044`](https://jlcpcb.com/partdetail/C316044) |
+| `U3, U5` | AP2112K-3.3 | 2 | [`C23380830`](https://jlcpcb.com/partdetail/C23380830) |
+| `U4` | TPS7A2033PDBVR | 1 | [`C2862740`](https://jlcpcb.com/partdetail/C2862740) |
+| `U6` | RP2040 | 1 | [`C2040`](https://jlcpcb.com/partdetail/C2040) |
+| `U7` | PCF8574T | 1 | [`C7605`](https://jlcpcb.com/partdetail/C7605) |
+| `U8` | ADS1115IDGS | 1 | [`C37593`](https://jlcpcb.com/partdetail/C37593) |
+| `U9` | W25Q128JVSIQ | 1 | [`C97521`](https://jlcpcb.com/partdetail/C97521) |
+| `Y1` | 12MHz | 1 | [`C258939`](https://jlcpcb.com/partdetail/C258939) |
+| `Y2` | 32MHz | 1 | [`C362339`](https://jlcpcb.com/partdetail/C362339) |
+
+</details>
+
+<a name="open"></a>
+## Appendix B · Open Items
+
+| # | Item | Owner | Blocking |
+|---:|---|---|---|
+| 1 | Re-export Gerbers, CPL and BOM from the final PCB | CAD | **Fabrication** |
+| 2 | Re-run DRC/ERC and archive fresh reports | CAD | **Fabrication** |
+| 3 | Approve/replace 7 manual-review BOM lines | Hardware | **Ordering** |
+| 4 | Five-board prototype bring-up (USB, charge, RF, 1 PPS, GNSS) | Firmware / HW | Release |
+| 5 | Refresh cached `RF:SX1261IMLTRT` library symbol name | CAD | Cosmetic |
+
+<p align="center"><sub>End of document</sub></p>
