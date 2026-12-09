@@ -1,0 +1,855 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "68250e6e-615b-4653-8791-118cda747f69")
+	(paper "A4")
+	(title_block
+		(title "BLOCK_DIAGRAM")
+		(date "2026-12-09")
+		(rev "2")
+		(company "MAULANA FARIZKI")
+	)
+	(lib_symbols)
+	(junction
+		(at 82.55 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f858c18c-a389-4545-a111-e30c0ce93e21")
+	)
+	(wire
+		(pts
+			(xy 27.94 73.66) (xy 27.94 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e633373-4409-4c20-8998-8404015000e1")
+	)
+	(wire
+		(pts
+			(xy 76.2 86.36) (xy 88.9 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13a0324b-8af1-4cdb-9c0d-aabd0232c563")
+	)
+	(wire
+		(pts
+			(xy 271.78 66.04) (xy 271.78 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1bcb795f-7a98-4183-89b9-5e10bb122ea4")
+	)
+	(wire
+		(pts
+			(xy 196.85 54.61) (xy 209.55 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "279c9b1f-05cf-418d-917f-348b5c2c4370")
+	)
+	(wire
+		(pts
+			(xy 82.55 114.3) (xy 133.35 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2a30752c-aa44-44fe-a985-a7edd50e0bce")
+	)
+	(bus
+		(pts
+			(xy 196.85 87.63) (xy 209.55 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c9c75d8-0e0a-449a-a097-4bc776d5a20d")
+	)
+	(bus
+		(pts
+			(xy 196.85 62.23) (xy 209.55 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3eee634c-4b6f-40b8-8fb9-4683d9ed42ee")
+	)
+	(wire
+		(pts
+			(xy 82.55 96.52) (xy 88.9 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "480086f8-dacc-4486-a7e9-99b3bc63b78a")
+	)
+	(bus
+		(pts
+			(xy 120.65 73.66) (xy 133.35 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4d0a5707-779f-4614-851e-336a0f66ead0")
+	)
+	(wire
+		(pts
+			(xy 247.65 100.33) (xy 264.16 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55c13ea0-9204-4d61-ae21-8fd019b8bfa1")
+	)
+	(wire
+		(pts
+			(xy 35.56 80.01) (xy 35.56 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "79aad27c-979e-4a5a-85b5-2f45d0c273bc")
+	)
+	(wire
+		(pts
+			(xy 196.85 91.44) (xy 209.55 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80853aaa-ae67-47a1-a599-855c02cd8afa")
+	)
+	(wire
+		(pts
+			(xy 196.85 58.42) (xy 209.55 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84ac1876-21e0-4822-81b7-019ddfde928b")
+	)
+	(wire
+		(pts
+			(xy 82.55 96.52) (xy 82.55 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8dcc4ffb-acd8-489a-81ba-4b62b72b4f46")
+	)
+	(wire
+		(pts
+			(xy 120.65 80.01) (xy 133.35 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94838e8f-e219-479d-a810-949034ed8b41")
+	)
+	(wire
+		(pts
+			(xy 196.85 95.25) (xy 209.55 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9efb7e72-4f14-46f3-84ee-61e691532d76")
+	)
+	(wire
+		(pts
+			(xy 196.85 50.8) (xy 209.55 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a28f9013-51c6-4cbd-9c67-e8ea79f99e6e")
+	)
+	(wire
+		(pts
+			(xy 247.65 66.04) (xy 271.78 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa8ad9da-99e1-406c-b350-049ff16161a3")
+	)
+	(wire
+		(pts
+			(xy 35.56 80.01) (xy 50.8 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0818101-8ad6-48c6-bfc1-706cf83d6cbb")
+	)
+	(wire
+		(pts
+			(xy 264.16 100.33) (xy 264.16 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5f4a07a-9b29-4663-bd8b-ea00377b28da")
+	)
+	(wire
+		(pts
+			(xy 76.2 96.52) (xy 82.55 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca0ac48b-2d68-4481-97ad-237658b28249")
+	)
+	(bus
+		(pts
+			(xy 120.65 100.33) (xy 133.35 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb43c51c-0463-437a-a05d-fa3a7419ccbc")
+	)
+	(wire
+		(pts
+			(xy 27.94 73.66) (xy 50.8 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dedab1c7-0c6d-4e79-a313-eeeb1666c2d5")
+	)
+	(wire
+		(pts
+			(xy 120.65 92.71) (xy 133.35 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dfbf13b1-4aac-4a69-b537-64738e1a5ad7")
+	)
+	(wire
+		(pts
+			(xy 27.94 138.43) (xy 271.78 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed159aa8-8ca8-4c96-99e3-43392b6bae02")
+	)
+	(wire
+		(pts
+			(xy 35.56 130.81) (xy 264.16 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f285e6b7-18f3-4570-854f-69552facf67d")
+	)
+	(wire
+		(pts
+			(xy 196.85 83.82) (xy 209.55 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff84e49f-f766-4d80-b4e4-a3ae367d3130")
+	)
+	(sheet
+		(at 209.55 80.01)
+		(size 38.1 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 14 98 81 1)
+		)
+		(fill
+			(color 170 242 189 1)
+		)
+		(uuid "8c7c9b68-2ef9-4923-b1d2-89c9caad23a9")
+		(property "Sheetname" "GNSS & GPS"
+			(at 209.55 79.1746 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "GNSS & GPS.kicad_sch"
+			(at 209.55 108.6584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "ANTOFF" input
+			(at 209.55 83.82 180)
+			(uuid "4fcbb30d-8b44-46fb-b423-9bfb1ea6d0d4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GNSS_3.3V" input
+			(at 247.65 100.33 0)
+			(uuid "1f94c4c5-5d8a-4cb6-a3d1-f254b7af4b47")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GNSS_UART{RXD1 TXD1}" input
+			(at 209.55 87.63 180)
+			(uuid "9887c0b2-8e40-4439-99a9-0fae00672c63")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "INTERRUPT_GNSS" input
+			(at 209.55 91.44 180)
+			(uuid "23fde44e-3ede-4f4c-a647-c9c3290d89cb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TIMEPULSE_GNSS" input
+			(at 209.55 95.25 180)
+			(uuid "72f7dc1e-89a4-4e45-b338-a30d7d835081")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "LoRa_Node_GEN2"
+				(path "/37687315-d255-4d46-9151-81c3e6bb1468/ac87e362-c66f-4c0b-9856-4d4ace8720d4"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 50.8 68.58)
+		(size 25.4 36.83)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 183 121 31 1)
+		)
+		(fill
+			(color 255 243 205 1)
+		)
+		(uuid "8e7b95d5-ec64-40f9-9066-2258780411b5")
+		(property "Sheetname" "REGULATOR"
+			(at 50.8 67.7446 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "REGULATOR.kicad_sch"
+			(at 50.8 106.1184 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "MAIN_3.3V" output
+			(at 76.2 96.52 0)
+			(uuid "2e4f134a-62ca-4e5b-8402-164b5ed40cbc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RF_3.3V" output
+			(at 50.8 73.66 180)
+			(uuid "2e081085-7f92-4795-806e-cd74082846a9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GNSS_3.3V" output
+			(at 50.8 80.01 180)
+			(uuid "54abc02e-4c57-4fea-8c39-a12312f05c2d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "V_OUTPUT_CHG" input
+			(at 76.2 86.36 0)
+			(uuid "2d1a21c7-aedd-46de-a320-5d60a7474006")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "LoRa_Node_GEN2"
+				(path "/37687315-d255-4d46-9151-81c3e6bb1468/ac87e362-c66f-4c0b-9856-4d4ace8720d4"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 133.35 46.99)
+		(size 63.5 76.2)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 27 79 114 1)
+		)
+		(fill
+			(color 214 234 248 1)
+		)
+		(uuid "df3de3bc-f7e5-4636-b470-32ad180eec27")
+		(property "Sheetname" "MCU_Storage_IO"
+			(at 133.35 46.1546 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "MCU.kicad_sch"
+			(at 133.35 123.8984 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "BUSY_LoRa" output
+			(at 196.85 50.8 0)
+			(uuid "4ce9d631-af6f-451d-9454-1eb259a02235")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CHARGE_ENABLE" output
+			(at 133.35 80.01 180)
+			(uuid "3335f5bb-50cd-4552-ac66-cb7b0e3f1c1f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "DIO1" output
+			(at 196.85 54.61 0)
+			(uuid "ff7bbd93-69e8-44ac-8aa2-73ecb87b52f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C{SDA SCL}" output
+			(at 133.35 100.33 180)
+			(uuid "fe30fe91-3318-4a80-a9a8-30d294c89a1b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "INTERRUPT_BATT" output
+			(at 133.35 92.71 180)
+			(uuid "3c23677a-8b4b-4e94-af03-8d761ea0e283")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RESET_LoRa" output
+			(at 196.85 58.42 0)
+			(uuid "d93e9fa5-78f2-48a6-aa38-f7f9d0a3aefb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SPI_LoRa{MOSI SCK MISO NSS}" output
+			(at 196.85 62.23 0)
+			(uuid "423dfb9f-efe1-4a69-99fa-8f108d853416")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "USB_DATA{USB_D+ USB_D-}" output
+			(at 133.35 73.66 180)
+			(uuid "18dcb35c-ffe6-433f-87a6-d63e357c42b8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "MAIN_3.3V" output
+			(at 133.35 114.3 180)
+			(uuid "004e6a49-268b-4be6-8123-32abe3deb100")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ANTOFF" input
+			(at 196.85 83.82 0)
+			(uuid "0083f28b-cd07-482f-801c-883fcc7ef396")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GNSS_UART{RXD1 TXD1}" input
+			(at 196.85 87.63 0)
+			(uuid "747f40be-0d14-4406-a4de-479a8c4b6ab8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "INTERRUPT_GNSS" input
+			(at 196.85 91.44 0)
+			(uuid "18acc70b-9c3e-41c8-a7ca-ee2d13d3ef95")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TIMEPULSE_GNSS" input
+			(at 196.85 95.25 0)
+			(uuid "6a43d149-a06c-4fbf-baeb-b75ccc43c2f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "LoRa_Node_GEN2"
+				(path "/37687315-d255-4d46-9151-81c3e6bb1468/ac87e362-c66f-4c0b-9856-4d4ace8720d4"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 209.55 46.99)
+		(size 38.1 22.86)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 81 46 95 1)
+		)
+		(fill
+			(color 232 218 239 1)
+		)
+		(uuid "e2dd3f75-efea-452d-bccd-959c2937745d")
+		(property "Sheetname" "LoRa_Communication"
+			(at 209.55 46.1546 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "LoRa_Communication.kicad_sch"
+			(at 209.55 70.5584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "BUSY_LoRa" input
+			(at 209.55 50.8 180)
+			(uuid "72e00a77-e04a-4969-8c2a-6a122a19be18")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "DIO1" input
+			(at 209.55 54.61 180)
+			(uuid "7b1556c3-c3e9-43b0-874a-1516902806df")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RESET_LoRa" input
+			(at 209.55 58.42 180)
+			(uuid "11091c47-195b-4358-83ee-30f968280ac2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_LoRa{MOSI SCK MISO NSS}" input
+			(at 209.55 62.23 180)
+			(uuid "029dcd46-e312-4b2d-b566-7343d8b64c0c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RF_3.3V" input
+			(at 247.65 66.04 0)
+			(uuid "34823777-96a0-49c2-8843-5a85dffab0b8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "LoRa_Node_GEN2"
+				(path "/37687315-d255-4d46-9151-81c3e6bb1468/ac87e362-c66f-4c0b-9856-4d4ace8720d4"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 88.9 68.58)
+		(size 31.75 36.83)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 146 43 33 1)
+		)
+		(fill
+			(color 250 219 216 1)
+		)
+		(uuid "ff302f96-40dc-4f23-8143-b98eca7ec92c")
+		(property "Sheetname" "USB_DATA & CHARGER"
+			(at 88.9 67.7446 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "BATTERY.kicad_sch"
+			(at 88.9 106.1184 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "CHARGE_ENABLE" input
+			(at 120.65 80.01 0)
+			(uuid "2626eafd-f979-49a7-94bf-d3df9e24239d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C{SDA SCL}" input
+			(at 120.65 100.33 0)
+			(uuid "137fc817-1edd-4a96-9cfb-59b6703a929f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "INTERRUPT_BATT" input
+			(at 120.65 92.71 0)
+			(uuid "4a70dbed-c6d8-4448-a897-0f3183fd748b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "MAIN_3.3V" output
+			(at 88.9 96.52 180)
+			(uuid "308619f1-121e-4d02-87a7-9ed85bcb843b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "USB_DATA{USB_D+ USB_D-}" input
+			(at 120.65 73.66 0)
+			(uuid "fdcd5c5f-55fe-4719-86b9-06e0bc4247d7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "V_OUTPUT_CHG" input
+			(at 88.9 86.36 180)
+			(uuid "88d75df3-577c-405d-ab2c-f3c6f45ae5ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "LoRa_Node_GEN2"
+				(path "/37687315-d255-4d46-9151-81c3e6bb1468/ac87e362-c66f-4c0b-9856-4d4ace8720d4"
+					(page "4")
+				)
+			)
+		)
+	)
+)

@@ -1,0 +1,54 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "acc62605-ce6f-43f0-9fcf-795b1a0e61c1")
+	(paper "A4")
+	(title_block
+		(title "RESULT & REVEW")
+		(date "2026-12-09")
+		(rev "2")
+		(company "MAULANA FARIZKI")
+	)
+	(lib_symbols)
+	(text_box "DESIGN REVIEW & AUDIT LOG: LoRa Node Gen 2 Lite\n===============================================\nAuthor   : Maulana Farizki\nTarget   : 4-Layer JLC04161H-3313A (90 x 70 mm)\nBaseline : Rev 1.0 (2026-12-02) - Audit Status: FAIL\nRelease  : Rev 2.0 (2026-12-09) - Audit Status: ECO VERIFIED\n\n1. SYSTEM ARCHITECTURE & DOMAIN ISOLATION SUMMARY\n-----------------------------------------------\n- Hierarchy  : 8 functional sheets covering USB-C, NVDC charger,\n               isolated LDOs, RP2040, 923 MHz RF & u-blox GNSS.\n- Power Path : 16P USB-C (5.1k CC1/CC2, SMBJ5.0A, USBLC6-2SC6) +\n               BQ25601 NVDC charger with 10k/10k JEITA TS divider.\n- 3.3V Rails : RF_3.3V (TPS7A2033 ultra-low-noise for SX1262),\n               MAIN_3.3V (AP2112K-3.3 for MCU/Flash/IO/ADC),\n               GNSS_3.3V (AP2112K-3.3 isolated rail for NEO-6M).\n- Compute    : RP2040 (12 MHz crystal, TESTEN=GND) + W25Q128JVSIQ\n               QSPI flash with 27R series source termination.\n- RF & GNSS  : SX1262 + Johanson 0900FM15K0039 + PE4259 (50-ohm\n               CPWG); NEO-6M with AO3401A ANTOFF active bias-tee.\n\n2. REV 1.0 PRE-FAB AUDIT LOG (CONFIRMED FAILURES)\n-----------------------------------------------\nIndependent pre-fabrication review (Functional Review A-E) of\nRev 1.0 (2026-12-02) identified 4 critical/high functional bugs:\n\n[FAIL-1] CRITICAL - Charger TS Pin Tied to +BATT (Sheet 4)\n  Root Cause : R1/R4/TS divider node shorted to +BATT net.\n  Impact     : TS reads V_BAT/V_REGN (~73% at 3.4 V), tripping\n               BQ25601 cold cutoff (V_T1=73.3%) prematurely; R4\n               drains ~0.37-0.42 mA continuously (~3 mo empty).\n\n[FAIL-2] CRITICAL - LoRa RF Path Shunted by C38/C39 (Sheet 7)\n  Root Cause : Harmony Pi caps C38 & C39 (47 pF) not marked DNP\n               in symbol properties; exported as fitted in BOM.\n  Impact     : Combined ~1.8 ohm reactance to GND at 922 MHz\n               causes ~22 dB loss (only 0.6% TX power passes).\n\n[FAIL-3] HIGH - BOOTSEL Switch Wired to Wrong Pin (Sheet 6)\n  Root Cause : SW2 connected to GPIO0 instead of QSPI_SS (pin 56)\n               and loaded with 100 nF debounce cap C28 on /CS.\n  Impact     : No USB bootloader recovery if flash firmware hangs.\n\n[FAIL-4] HIGH - Series Diode Blocking GNSS 1PPS (Sheet 8)\n  Root Cause : LED D9 placed in series (reverse-biased) between\n               U12.3 TIMEPULSE and R31 (510R) -> GPIO11.\n  Impact     : Blocks 3.3 V 1PPS timing edge; GPIO11 floats.\n\n[WARN-5] BOM & DRC Constraints Unverified (Global)\n  Root Cause : Generic MPNs on L1/FB1-FB4/Y2; DRC global min\n               clearance set to 0 mm (unvalidated 0.14 mm track)."
+		(exclude_from_sim no)
+		(at 15.24 13.97 0)
+		(size 76.2 107.9499)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "24e3691d-7686-44eb-a7fd-7942e4ff9bec")
+	)
+	(text_box "REV 2.0 ENGINEERING CHANGE ORDERS & RELEASE SIGN-OFF\n================================================\n3. REV 2.0 ECO RESOLUTIONS (MAJOR FIXES COMPLETED)\n------------------------------------------------\n[x] [ECO-01 / B1] Charger TS Divider Isolation (Sheet 4)\n    - Removed junction between R3/R4/TS node and +BATT net.\n    - TS isolated on REGN -> R3 (10k) -> TS -> R4 (10k) -> GND;\n      BT1+ connects exclusively to BQ25601 BAT (U1.13/14).\n\n[x] [ECO-02 / B2] Harmony Pi Official DNP Lock (Sheet 7)\n    - Enabled official DNP attribute on C38 & C39 (47 pF); kept\n      L2 fitted as 0R link for clean 50-ohm CPWG RF path.\n\n[x] [ECO-03 / B3] RP2040 BOOTSEL Circuit Correction (Sheet 6)\n    - Rerouted SW2 from GPIO0 to QSPI_SS (U6.56) through a 1kR\n      series isolation resistor to GND per RP2040 guidelines.\n    - Removed C28 (100 nF) from /CS; kept R16 (1kR) fitted as the BOOTSEL series isolation resistor.\n\n[x] [ECO-04 / B4] GNSS TIMEPULSE & Parallel LED Fix (Sheet 8)\n    - Wired U12.3 TIMEPULSE directly to RP2040 GPIO11 (U6.14).\n    - Reconfigured R34 (510R) + D9 as parallel active-high LED\n      branch to GND (~2.7 mA load, safe for u-blox 4 mA limit).\n\n4. MINOR COMPONENT, DRC & FIRMWARE VERIFICATION CHECKLIST\n------------------------------------------------\n[x] [C1] Buck Inductor L1 (1 uH): Assign MPN with Isat > 0.8 A\n         (500 mA USB) or >= 2.3 A (max charge); check footprint.\n[x] [C2] Ferrite Beads (FB1-FB4): Assign low-DCR MPNs rated for\n         500 mA main input (FB1) & 118 mA +22 dBm TX (FB3).\n[x] [C3] PA Bias L4 (47 nH): Verify VR_PA feed & 0900FM15K0039\n         pinout against Semtech SX1262 / Johanson AN101 notes.\n[x] [C4] Crystal Y2 (32 MHz): Add ppm/ESR in BOM; ensure firmware\n         disables DIO3 TCXO mode on SX1262 initialization.\n[x] [C5] I2C Header (J4/J5): Verify SCL-SDA-3V3-GND silkscreen\n         against standard GND-VCC-SCL-SDA OLED/LCD modules.\n[x] [C6] ANTOFF Contention: Enforce single-driver firmware rule\n         (GPIO13 Hi-Z when NEO-6M pin 17 drives active antenna).\n[x] [C7] Open-Drain IRQs: Enable RP2040 internal pull-ups on\n         PCF8574 /INT and ADS1115 ALERT lines.\n[x] [C8] Battery Safety: Verify JST-PH +/- silkscreen polarity\n         and use a single-cell LiPo with onboard PCM protection.\n[x] [C9] Documentation: Update 1PPS pin reference from GPIO14\n         to GPIO11 across project manual and README.\n[x] [D]  DRC & Export: Apply real 4-layer fab rules (0.14 mm\n         tracks), pass 0-error DRC, and export Gerber/BOM/CPL.\n\n5. PRE-FABRICATION PROTOTYPE SIGN-OFF\n------------------------------------------------\n[x] Schematic ERC & hierarchical bus connectivity verified.\n[x] Critical pinouts cross-checked against component datasheets.\n[x] Final 0-error DRC & 5-board prototype bring-up validation."
+		(exclude_from_sim no)
+		(at 93.98 13.97 0)
+		(size 77.47 108.2244)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "89ae074c-26c2-4b4b-afc1-f9d5199c6924")
+	)
+)

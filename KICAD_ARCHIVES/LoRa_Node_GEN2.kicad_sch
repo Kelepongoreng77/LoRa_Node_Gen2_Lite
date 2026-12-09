@@ -1,0 +1,673 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "37687315-d255-4d46-9151-81c3e6bb1468")
+	(paper "A4")
+	(title_block
+		(title "TITLE_HEADER")
+		(date "2026-12-09")
+		(rev "2")
+		(company "MAULANA FARIZKI")
+	)
+	(lib_symbols)
+	(rectangle
+		(start 105.41 83.82)
+		(end 130.81 109.22)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 183 121 31 1)
+		)
+		(fill
+			(type color)
+			(color 255 243 205 1)
+		)
+		(uuid "7110823f-0fad-40e0-9a0b-f4b7d6e8262c")
+	)
+	(rectangle
+		(start 238.76 83.82)
+		(end 264.16 109.22)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 14 98 81 1)
+		)
+		(fill
+			(type color)
+			(color 170 242 189 1)
+		)
+		(uuid "82801efa-dc1f-4b36-b026-c29966303029")
+	)
+	(rectangle
+		(start 194.31 83.82)
+		(end 219.71 109.22)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 81 46 95 1)
+		)
+		(fill
+			(type color)
+			(color 232 218 239 1)
+		)
+		(uuid "93e8f7c2-4a82-4f72-83a4-3b32438aa78e")
+	)
+	(rectangle
+		(start 238.76 45.72)
+		(end 264.16 71.12)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 146 43 33 1)
+		)
+		(fill
+			(type color)
+			(color 250 219 216 1)
+		)
+		(uuid "a1da61ad-b830-44bf-862d-7983b59ecf65")
+	)
+	(rectangle
+		(start 12.7 12.7)
+		(end 86.36 120.65)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "c5b8e771-fc38-4d34-a33b-414d79446f41")
+	)
+	(rectangle
+		(start 105.41 45.72)
+		(end 130.81 71.12)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 86 101 115 1)
+		)
+		(fill
+			(type color)
+			(color 234 236 238 1)
+		)
+		(uuid "c6b5b923-d7b2-4061-92b3-6567c1abeeb4")
+	)
+	(rectangle
+		(start 149.86 83.82)
+		(end 175.26 109.22)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 27 79 114 1)
+		)
+		(fill
+			(type color)
+			(color 214 234 248 1)
+		)
+		(uuid "e60f314e-3b7f-47cd-886b-b0cdde2b8791")
+	)
+	(text "VARIANT: "
+		(exclude_from_sim no)
+		(at 26.67 24.13 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 1)
+				(bold yes)
+			)
+		)
+		(uuid "0289355d-77ad-40cf-a199-a62a355d9299")
+	)
+	(text "7"
+		(exclude_from_sim no)
+		(at 217.17 105.41 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 1)
+				(bold yes)
+			)
+		)
+		(uuid "06efc219-2f03-46e3-b886-81bc6b82ff3d")
+	)
+	(text ""
+		(exclude_from_sim no)
+		(at 81.28 59.69 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+				(italic yes)
+			)
+		)
+		(uuid "1142d600-6f53-4369-895c-2a9fbcd289ea")
+	)
+	(text "4"
+		(exclude_from_sim no)
+		(at 261.62 68.58 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 1)
+				(bold yes)
+			)
+		)
+		(uuid "20d4d611-db54-4980-85d4-47a4d2a139cf")
+	)
+	(text "STATUS: "
+		(exclude_from_sim no)
+		(at 25.908 29.21 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 1)
+				(bold yes)
+			)
+		)
+		(uuid "2fcac9ca-f42c-4e21-925c-a9a641b6ff80")
+	)
+	(text "File : MCU.kicad_sch"
+		(exclude_from_sim no)
+		(at 149.86 110.744 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 139 87 35 1)
+			)
+			(justify left)
+		)
+		(uuid "30bbb241-1010-4949-b0a6-28d38e7baa8a")
+	)
+	(text "REVISION: 2"
+		(exclude_from_sim no)
+		(at 29.21 19.05 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 1)
+				(bold yes)
+			)
+		)
+		(uuid "31f1bcc5-3815-4e91-956f-b95068a913e2")
+	)
+	(text "RELEASED STATUS PROJECT"
+		(exclude_from_sim no)
+		(at 44.958 99.314 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 1)
+				(bold yes)
+			)
+		)
+		(uuid "39cfc8c6-0778-44c2-84d7-e0cab5622d56")
+	)
+	(text "MCU_Storage_IO"
+		(exclude_from_sim no)
+		(at 149.86 82.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 0 107 128 1)
+			)
+			(justify left)
+		)
+		(uuid "411d4f52-5f09-4c9b-98f6-e3d2dfdd4d3f")
+	)
+	(text "DATE: 2026 - 12 - XX"
+		(exclude_from_sim no)
+		(at 41.148 117.094 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 1)
+				(bold yes)
+			)
+		)
+		(uuid "494ebd9f-3b6b-4e28-af8e-edcd3f6ff4bd")
+	)
+	(text "1"
+		(exclude_from_sim no)
+		(at 128.27 67.31 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 1)
+				(bold yes)
+			)
+		)
+		(uuid "4bde2459-3b50-4773-b47c-a333afef25b4")
+	)
+	(text "File : REGULATOR.kicad_sch"
+		(exclude_from_sim no)
+		(at 105.41 110.744 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 139 87 35 1)
+			)
+			(justify left)
+		)
+		(uuid "5e140967-aa2f-435d-99d9-d69fa3ae709d")
+	)
+	(text "LoRa_Communication"
+		(exclude_from_sim no)
+		(at 194.31 82.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 0 107 128 1)
+			)
+			(justify left)
+		)
+		(uuid "6a4fd15a-2545-4920-b913-4c32e50a4405")
+	)
+	(text "GNSS & GPS"
+		(exclude_from_sim no)
+		(at 238.76 82.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 0 107 128 1)
+			)
+			(justify left)
+		)
+		(uuid "7ca7a488-e17d-4498-9691-95c17966f7dc")
+	)
+	(text "8"
+		(exclude_from_sim no)
+		(at 261.62 106.68 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 1)
+				(bold yes)
+			)
+		)
+		(uuid "84557273-12b5-481f-8950-cb1c84b6660c")
+	)
+	(text "LoRa_Node_GEN2_LITE"
+		(exclude_from_sim no)
+		(at 184.658 27.94 0)
+		(effects
+			(font
+				(size 6 6)
+				(thickness 1)
+				(bold yes)
+			)
+		)
+		(uuid "849f4cd5-f00d-42b7-8084-3592f6150a4a")
+	)
+	(text "File : LoRa_Node_GEN2.kicad_sch"
+		(exclude_from_sim no)
+		(at 105.41 72.644 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 139 87 35 1)
+			)
+			(justify left)
+		)
+		(uuid "921d6ab8-175b-4ed4-a6d2-a85a7d46304f")
+	)
+	(text "File : BATTERY.kicad_sch"
+		(exclude_from_sim no)
+		(at 238.76 72.644 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 139 87 35 1)
+			)
+			(justify left)
+		)
+		(uuid "96e8bb0d-0008-4606-970c-1c40f6b76985")
+	)
+	(text "TITLE_HEADER\nRESULT & REVIEW\nBLOCK_DIAGRAM\nUSB_DATA & CHARGER\nREGULATOR\nMCU_Storage_IO\nLoRa_Communication\nGNSS & GPS\n"
+		(exclude_from_sim no)
+		(at 33.782 69.088 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 0.6)
+				(bold yes)
+				(italic yes)
+				(color 132 0 0 1)
+			)
+			(justify left)
+		)
+		(uuid "9c090991-cf48-46f0-b56c-537d03902398")
+	)
+	(text "1.\n2.\n3.\n4.\n5.\n6.\n7.\n8."
+		(exclude_from_sim no)
+		(at 22.606 69.596 0)
+		(effects
+			(font
+				(face "KiCad Font")
+				(size 3 3)
+				(thickness 0.6)
+				(bold yes)
+				(italic yes)
+				(color 132 0 0 1)
+			)
+		)
+		(uuid "a04add5e-f38f-4e0a-a6ca-5a1b32b6989a")
+	)
+	(text "2"
+		(exclude_from_sim no)
+		(at 172.72 68.58 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 1)
+				(bold yes)
+			)
+		)
+		(uuid "a14602bf-f866-4d95-b782-f98f477a7a67")
+	)
+	(text "UNDER_REVIEW"
+		(exclude_from_sim no)
+		(at 46.736 107.95 0)
+		(effects
+			(font
+				(face "KiCad Font")
+				(size 6 6)
+				(thickness 1)
+				(bold yes)
+				(italic yes)
+				(color 64 64 64 1)
+			)
+		)
+		(uuid "a32e314c-12e5-437d-b292-3f94b022a5a5")
+	)
+	(text "TITLE_HEADER"
+		(exclude_from_sim no)
+		(at 105.41 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 0 107 128 1)
+			)
+			(justify left)
+		)
+		(uuid "a40e2964-31d6-4f0c-aae4-bd6c79f231e0")
+	)
+	(text "PAGE#"
+		(exclude_from_sim no)
+		(at 21.844 41.91 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 1)
+				(bold yes)
+				(italic yes)
+			)
+		)
+		(uuid "a61422bb-9203-43ec-b5f5-4f1f443e5d0a")
+	)
+	(text "3"
+		(exclude_from_sim no)
+		(at 217.17 68.58 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 1)
+				(bold yes)
+			)
+		)
+		(uuid "b513af7f-a695-478e-99d3-9311bcbef54b")
+	)
+	(text "REGULATOR"
+		(exclude_from_sim no)
+		(at 105.41 82.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 0 107 128 1)
+			)
+			(justify left)
+		)
+		(uuid "bd81794d-e721-4957-b570-07b8dfec9843")
+	)
+	(text "REVISION_2_RICHARD'S_REVIEW"
+		(exclude_from_sim no)
+		(at 60.706 29.21 0)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+				(bold yes)
+				(italic yes)
+			)
+		)
+		(uuid "c2c826f9-e723-40f8-a0d9-ce868a54a615")
+	)
+	(text "5"
+		(exclude_from_sim no)
+		(at 128.27 106.172 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 1)
+				(bold yes)
+			)
+		)
+		(uuid "cbac0434-f1e0-45b2-a139-6168165c778c")
+	)
+	(text "6"
+		(exclude_from_sim no)
+		(at 172.72 106.68 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 1)
+				(bold yes)
+			)
+		)
+		(uuid "d92e4ab6-32d7-444b-a010-81abd294eb96")
+	)
+	(text "LoRaGen2Lite_VARIATION"
+		(exclude_from_sim no)
+		(at 56.642 24.384 0)
+		(effects
+			(font
+				(face "KiCad Font")
+				(size 2 2)
+				(thickness 0.4)
+				(bold yes)
+				(italic yes)
+			)
+		)
+		(uuid "dd1a7af0-65ef-4890-a45f-ff451a25539a")
+	)
+	(text "File : GNSS & GPS.kicad_sch"
+		(exclude_from_sim no)
+		(at 238.76 110.744 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 139 87 35 1)
+			)
+			(justify left)
+		)
+		(uuid "e7645f08-e623-4d6b-a436-fcb80a70aeea")
+	)
+	(text "USB_DATA & CHARGER"
+		(exclude_from_sim no)
+		(at 238.76 44.704 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 0 107 128 1)
+			)
+			(justify left)
+		)
+		(uuid "ea6125a4-ff7d-43f5-8c1b-b78e9623910d")
+	)
+	(text "File : LoRa_Communication.kicad_sch"
+		(exclude_from_sim no)
+		(at 194.31 110.744 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 139 87 35 1)
+			)
+			(justify left)
+		)
+		(uuid "f8ed8ded-248c-43ec-9aa7-cc13a8e63d7c")
+	)
+	(text "INDEX:"
+		(exclude_from_sim no)
+		(at 41.148 41.656 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 1)
+				(bold yes)
+				(italic yes)
+			)
+		)
+		(uuid "fd4c28a6-e5b3-449a-bcb2-6774661a6d8e")
+	)
+	(text_box "HARDWARE REVISION & VERIFICATION LOG (REV 1.0 -> REV 2.0)\n==================================================\nPROJECT  : LoRa Node Gen 2 Lite (4-Layer RP2040 + SX1262 + NEO-6M)\nBASELINE : Rev 1.0 (2026-12-02) - Initial Architecture & Layout\nRELEASE  : Rev 2.0 (2026-12-09) - Independent Audit & ECO Fixes\nAUDITOR  : External Design Review (Functional Review A-E)\n\n1. MAJOR FIXES (CRITICAL & HIGH - REQUIRED BEFORE FABRICATION)\n--------------------------------------------------\n[x] [B1 - CRITICAL] Isolate Charger TS Pin (P.04: USB_DATA & CHARGER)\n    - Removed junction between R3/R4/TS divider and +BATT net.\n    - TS isolated on REGN-R3-TS-R4-GND; BT1+ wired only to BAT (U1.13/14).\n    - Fix: Prevents 3.4 V charge cutoff & ~0.4 mA parasitic drain.\n\n[x] [B2 - CRITICAL] Official DNP on Harmony Pi Caps (P.07: LoRa_Comm)\n    - Set official DNP attribute on C38 & C39 (47 pF); kept L2 as 0R link.\n    - Fix: Eliminates 922 MHz RF shunt to GND; restores 50-ohm match.\n\n[x] [B3 - HIGH] Reroute BOOTSEL to QSPI_SS (P.06: MCU_Storage_IO)\n    - Moved SW2 from GPIO0 to QSPI_SS (U6.56) via 1kR series resistor.\n    - Removed debounce cap C28 (100 nF) from /CS; kept R16 (1kR) fitted as the BOOTSEL series isolation resistor.\n    - Fix: Enables reliable USB recovery without loading QSPI /CS bus.\n\n[x] [B4 - HIGH] Direct GNSS 1PPS & Parallel LED (P.08: GNSS & GPS)\n    - Removed series diode D9 from TIMEPULSE_GNSS; wired direct to GPIO11.\n    - Rewired R34 (510R) + D9 as parallel active-high branch to GND.\n    - Fix: Delivers clean 3.3 V 1PPS edge while preserving LED status.\n\n"
+		(exclude_from_sim no)
+		(at 12.7 123.19 0)
+		(size 81.28 73.66)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "646064db-38f2-4c53-adcb-e2d7d9c3535f")
+	)
+	(text_box "2. MINOR & VERIFICATION CHECKLIST (BOM, DRC RULES & FIRMWARE GUARDS)\n--------------------------------------------------\n[x] [C1 - BOM/PWR] Buck Inductor L1 (1 uH, U1 BQ25601)\n    - Specify MPN with Isat > 0.8 A (500 mA USB) or >= 2.3 A (max charge).\n    - Enlarge footprint from 0603 if required by selected inductor rating.\n\n[x] [C2 - BOM/PWR] Ferrite Beads (FB1-FB4)\n    - Assign real MPNs with low DCR (FB1: 500 mA input; FB3: 118 mA TX).\n\n[x] [C3 - RF CHECK] PA Bias L4 (47 nH) & Balun 0900FM15K0039\n    - Cross-check L4 (VR_PA -> RFO) & IPD pinout vs Semtech/Johanson AN101.\n\n[x] [C4 - BOM/FW] 32 MHz Crystal Y2 & Firmware TCXO Flag\n    - Add ppm tolerance & ESR in BOM; disable DIO3 TCXO mode in firmware.\n\n[x] [C5 - SILK] I2C Display Header (J4/J5) Pinout\n    - Verify SCL-SDA-3V3-GND silkscreen vs standard GND-VCC-SCL-SDA OLEDs.\n\n[x] [C6 - FW RULE] Shared ANTOFF Net Contention\n    - Enforce single-driver rule (GPIO13 Hi-Z when using NEO-6M pin 17).\n\n[x] [C7 - FW RULE] Open-Drain Interrupt Pull-Ups\n    - Enable RP2040 internal pull-ups on PCF8574 /INT & ADS1115 ALERT.\n\n[X] [C8 - MECH/PWR] Battery Pack Protection & JST-PH Polarity\n    - Verify JST-PH +/- silkscreen & use LiPo cell with onboard PCM.\n\n[x] [C9 - DOCS] 1PPS Pin Reference Correction\n    - Update 1PPS interrupt pin label from GPIO14 to GPIO11 in docs.\n\n[x] [D10 - DRC/EXPORT] Fab DRC Rules & Manufacturing Package\n    - Set real 4-layer fab clearance (0.14 mm tracks), pass 0-error DRC,\n      complete BOM MPNs, and re-export Gerber, BOM & CPL for Rev 2.0."
+		(exclude_from_sim no)
+		(at 95.25 123.19 0)
+		(size 81.28 73.4657)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "898c0d80-4194-405c-b49f-edf18ba147d2")
+	)
+	(sheet
+		(at 194.31 45.72)
+		(size 25.4 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 55 86 35 1)
+		)
+		(fill
+			(color 226 239 218 1)
+		)
+		(uuid "ac87e362-c66f-4c0b-9856-4d4ace8720d4")
+		(property "Sheetname" "BLOCK_DIAGRAM"
+			(at 194.31 44.8846 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "BLOCK_DIAGRAM.kicad_sch"
+			(at 194.31 71.8284 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "LoRa_Node_GEN2"
+				(path "/37687315-d255-4d46-9151-81c3e6bb1468"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 149.86 45.72)
+		(size 25.4 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 160 64 0 1)
+		)
+		(fill
+			(color 246 221 204 1)
+		)
+		(uuid "e137df95-5193-41ac-8c78-f58d7c5e2cf4")
+		(property "Sheetname" "RESULT & REVIEW"
+			(at 149.86 44.9346 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "RESULT_&_REVIEW.kicad_sch"
+			(at 149.86 71.7784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "LoRa_Node_GEN2"
+				(path "/37687315-d255-4d46-9151-81c3e6bb1468"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
