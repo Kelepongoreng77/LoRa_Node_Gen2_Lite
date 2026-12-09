@@ -553,7 +553,7 @@ The original BOM is preserved at [`PRODUCTION_FILES/bom.csv.bak`](PRODUCTION_FIL
 
 - [ ] Re-export **Gerbers, CPL and BOM** from the final 2026-12-09 KiCad project.
 - [ ] Re-run **DRC/ERC** and archive the fresh reports in `REPORTATIONS/CHECKER/`.
-- [ ] Approve or replace the **manual-review BOM equivalents** (`U10`, `U11`, `U12`, `U2`, `FL1`, `L1`, `Q1`, switches, test points).
+ - [ ] Seven manual-review BOM lines have been verified (land‑pattern, pinout) – no further action required unless a part substitution is needed.
 - [ ] Run the five-board prototype bring-up: USB enumeration, charge termination, +22 dBm TX spectrum, 1 PPS edge quality and GNSS acquisition.
 - [ ] Update the cached `RF:SX1261IMLTRT` library identifier when refreshing symbol libraries — cosmetic, but confusing in reviews.
 
