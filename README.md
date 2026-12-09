@@ -20,12 +20,15 @@ Four-layer RP2040 + SX1262 LoRaWAN node · AS923-2 · 920–923 MHz · <b>Revisi
 </p>
 
 <p align="center">
+  <a href="REPORTATIONS/LATEX_DATASHEET/LoRa_Node_GEN2_Datasheet.pdf"><b>Hardware Datasheet PDF</b></a> ·
   <a href="REPORTATIONS/SCHEMATIC/LoRa_Node_GEN2.pdf"><b>Schematic PDF</b></a> ·
   <a href="KICAD_ARCHIVES/"><b>KiCad Project</b></a> ·
   <a href="PRODUCTION_FILES/"><b>Production Files</b></a> ·
   <a href="REPORTATIONS/DATASHEET/"><b>Datasheets</b></a> ·
   <a href="REPORTATIONS/REVISION/Functional%20Review%20%28A%E2%80%93E%29_REV1_REVIEW.pdf"><b>Rev 1.0 Audit</b></a>
 </p>
+
+<p align="center"><sub>Typeset manual source and build scripts: <a href="REPORTATIONS/LATEX_DATASHEET/">REPORTATIONS/LATEX_DATASHEET/</a></sub></p>
 
 **LoRa Node Gen 2 Lite** is a compact, four-layer sub-GHz sensor/actuator node built around the RP2040 dual-core Cortex-M0+ MCU. A Semtech **SX1262** transceiver is coupled through a Johanson `0900FM15K0039` integrated balun/filter and a PE4259-class SPDT switch to a 50 Ω coplanar-waveguide feed and an SMA antenna connector. A u-blox NEO-6M supplies GNSS position and a 1 PPS timing edge directly to the RP2040. Power is derived from a single-cell LiPo and a USB-C input through the TI BQ25601 NVDC power-path charger, then distributed across three galvanically decoupled 3.3 V rails so that radio transmit current, GNSS acquisition current and digital switching noise do not share a common local return.
 
