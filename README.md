@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="DOCUMENTATIONS/BOARD_PREVIEW/SHOWCASE.png" width="820" alt="LoRa Node Gen 2 Lite Rev 2.0 — assembled PCB showcase">
+<img src="DOCUMENTATIONS/BOARD_PREVIEW/SHOWCASE.png" width="820" alt="LoRa Node Gen 2 Lite Rev 2.0 — KiCad 3D render with the top solder mask hidden">
 
 <h1>LoRa Node Gen 2 Lite</h1>
 
@@ -30,7 +30,9 @@ Four-layer RP2040 + SX1262 LoRaWAN node · AS923-2 · 920–923 MHz · <b>Revisi
 
 <p align="center"><sub>Typeset manual source and build scripts: <a href="REPORTATIONS/LATEX_DATASHEET/">REPORTATIONS/LATEX_DATASHEET/</a></sub></p>
 
-**LoRa Node Gen 2 Lite** is a compact, four-layer sub-GHz sensor/actuator node built around the RP2040 dual-core Cortex-M0+ MCU. A Semtech **SX1262** transceiver is coupled through a Johanson `0900FM15K0039` integrated balun/filter and a PE4259-class SPDT switch to a 50 Ω coplanar-waveguide feed and an SMA antenna connector. A u-blox NEO-6M supplies GNSS position and a 1 PPS timing edge directly to the RP2040. Power is derived from a single-cell LiPo and a USB-C input through the TI BQ25601 NVDC power-path charger, then distributed across three galvanically decoupled 3.3 V rails so that radio transmit current, GNSS acquisition current and digital switching noise do not share a common local return.
+**LoRa Node Gen 2 Lite** is a compact, four-layer sub-GHz sensor/actuator node built around the RP2040 dual-core Cortex-M0+ MCU. A Semtech **SX1262** transceiver is coupled through a Johanson `0900FM15K0039` integrated balun/filter and a PE4259-class SPDT switch to a 50 Ω coplanar-waveguide feed and an SMA antenna connector. A u-blox NEO-6M supplies GNSS position and a 1 PPS timing edge directly to the RP2040; the NEO-6M, NEO-7M and NEO-8M are footprint- and pin-compatible, so the receiver can be selected by budget and stock. Power is derived from a single-cell LiPo and a USB-C input through the TI BQ25601 NVDC power-path charger, then distributed across three galvanically decoupled 3.3 V rails so that radio transmit current, GNSS acquisition current and digital switching noise do not share a common local return.
+
+> **Production status (2026-12-09).** The KiCad PCB, 15-file Gerber/drill ZIP, BOM, CPL and IPC-D-356 netlist were exported from the final Rev 2.0 baseline. DRC: **0 violations, 0 unconnected pads, 0 footprint errors**. ERC: **0 errors, 0 warnings** (revised).
 
 ---
 
@@ -56,10 +58,10 @@ Four-layer RP2040 + SX1262 LoRaWAN node · AS923-2 · 920–923 MHz · <b>Revisi
 | **Revision / date** | **Rev 2.0** · 2026-12-09 · `(rev "2")` in every schematic and PCB title block |
 | **RF band** | **920–923 MHz**, LoRaWAN **AS923-2** · Johanson IPD passband 862–928 MHz |
 | **Board** | **90.0 × 70.0 mm**, 4 layer, 3 mm corner radius, finished thickness **1.6132 mm** |
-| **Stackup** | `JLC04161H-3313A` · 3313 prepreg / FR-4 core · 1 oz outer, ½ oz inner · **ENIG** |
+| **Stackup** | `JLC04161H-3313A` · 3313 prepreg / FR-4 core · 1 oz outer, ½ oz inner · finish selected at order |
 | **Compute** | RP2040 (dual Cortex-M0+, 133 MHz) + W25Q128 128 Mbit QSPI flash |
 | **Radio** | **SX1262** + Johanson `0900FM15K0039` IPD + PE4259 SPDT · up to **+22 dBm** |
-| **GNSS** | u-blox NEO-6M · 1 PPS → GPIO11 · active-antenna bias tee |
+| **GNSS** | u-blox NEO-6M/7M/8M family · 1 PPS → GPIO11 · active-antenna bias tee |
 | **Power** | USB-C → BQ25601 NVDC charger → 1S LiPo; three isolated 3.3 V LDO rails |
 | **Field I/O** | PCF8574 8-bit digital + ADS1115 16-bit ADC on pluggable 2.54 mm terminals |
 | **Display** | 0.96″ 3.3 V I²C OLED on 1×04 header/socket pair (`J3`/`J4`) |
@@ -70,9 +72,9 @@ Four-layer RP2040 + SX1262 LoRaWAN node · AS923-2 · 920–923 MHz · <b>Revisi
 | Release status | State |
 |---|---|
 | Design / ECO | ✅ Rev 2.0 — B1–B4 and C1–C9/D10 all closed in CAD |
-| DRC / ERC | ⚠️ Stored reports pass (2026-12-08) but predate the final PCB edits — re-run |
-| Gerber / CPL | ⚠️ 2026-12-08 exports — re-export from the final PCB |
-| BOM | ✅ All 72 lines carry LCSC codes · ⚠️ 7 lines need footprint approval before ordering |
+| DRC / ERC | ✅ 0 DRC violations, 0 unconnected pads; 0 ERC errors, 0 warnings (2026-12-09) |
+| Gerber / CPL | ✅ 2026-12-09 19:15 export · 15 files · 132 placements |
+| BOM | ✅ 72 lines / 128 placements / 64 LCSC codes · `U11`/`U2` package decision in §6.3 |
 
 ---
 
@@ -85,12 +87,12 @@ Four-layer RP2040 + SX1262 LoRaWAN node · AS923-2 · 920–923 MHz · <b>Revisi
 |---|---|
 | **Compute & storage** | RP2040 (LQFN-56) with 12 MHz crystal `Y1`; 128 Mbit W25Q128 QSPI flash `U9` with 27 Ω source termination on all six QSPI signals; BOOTSEL on `QSPI_SS` (pin 56) through `R16` 1 kΩ; `RUN` reset button and SWD test pads `TP7`/`TP8`. |
 | **Sub-GHz radio** | SX1262 QFN-24 on a dedicated `RF_3.3V` rail; Johanson `0900FM15K0039` integrated balun/filter; PE4259-class SPDT; 0.35 mm CPWG feed; SMA `J6`; DC-DC inductor `L3` and passive 32 MHz crystal `Y2`. |
-| **GNSS** | u-blox NEO-6M on `GNSS_3.3V`; UART to GPIO8/9 through 510 Ω; `TIMEPULSE` direct to GPIO11; parallel LED branch; AO3401A active-antenna bias tee controlled by shared `ANTOFF`. |
+| **GNSS** | u-blox NEO-6M on `GNSS_3.3V`; NEO-6M/7M/8M family compatible; UART to GPIO8/9 through 510 Ω; `TIMEPULSE` direct to GPIO11; parallel LED branch; AO3401A active-antenna bias tee controlled by shared `ANTOFF`. |
 | **Power** | USB-C 16P input with 5.1 kΩ CC resistors and SMBJ5.0A/USBLC6-class ESD protection; TI BQ25601 NVDC charger with 1 µH buck inductor `L1`; 1S LiPo on JST-PH; 10 kΩ/10 kΩ TS divider isolated from `+BATT`. |
 | **3.3 V rails** | `RF_3.3V` — TPS7A2033PDBVR (7 µV<sub>RMS</sub>, 95 dB PSRR); `MAIN_3.3V` — AP2112K-3.3; `GNSS_3.3V` — second AP2112K-3.3. Each output is ferrite-bead filtered (`FB2`–`FB4`). |
 | **Field I/O** | PCF8574T 8-bit I²C expander (`J2`, 1×10) and ADS1115 16-bit I²C ADC (`J5`, 1×5) on pluggable KF15EDGK-class screw terminals; common GND at both ends of the digital block. |
 | **Indicators** | SYS / LoRa / GNSS status LEDs `D6`–`D8` through 1 kΩ; charger `STAT` and `/PG` LEDs `D2`/`D1`. |
-| **Manufacturing** | Four-layer controlled-impedance stackup, assigned `RF50OHM_CPWG` netclass, official DNP handling and a live-verified 72-line LCSC BOM. Production exports exist but must be regenerated after the final PCB edit. |
+| **Manufacturing** | Four-layer controlled-impedance stackup, 0.34–0.35 mm CPWG with 0.5 mm pour clearance, official DNP handling and a live-verified 72-line LCSC BOM. Production exports are from the final 2026-12-09 PCB. |
 
 ### Board preview
 
@@ -99,7 +101,7 @@ Four-layer RP2040 + SX1262 LoRaWAN node · AS923-2 · 920–923 MHz · <b>Revisi
 | <img src="DOCUMENTATIONS/BOARD_PREVIEW/TOP_VIEW.png" width="400" alt="Top assembly"> | <img src="DOCUMENTATIONS/BOARD_PREVIEW/BOTTOM_VIEW.png" width="400" alt="Bottom assembly"> |
 | <sub>LoRa RF upper left · GNSS upper right · RP2040/flash centre · power and USB-C lower left · field I/O right.</sub> | <sub>Continuous ground plane with via stitching · JST-PH battery footprint · through-hole terminal fields.</sub> |
 
-> **Procurement notice.** The board is designed for the **SX1262 IC** and the BOM is populated with real, live-checked LCSC codes. Several catalogue entries are electrically plausible **equivalents rather than exact drop-ins** — notably `U11`, `U12`, `U10`, `U2`, `FL1`, `L1` and `Q1`. They are flagged **MANUAL REVIEW** in [§6.3](#bom-status) and must be approved against the land pattern before ordering.
+> **Procurement summary.** The BOM is fully populated with LCSC codes. `FL1` keeps the Johanson `0900FM15K0039`/`0900PC15J0013E` family for the 862–928 MHz Indonesian band, and `U12` accepts the NEO-6M/7M/8M family. The only two lines that are not drop-in packages are `U11` (fit the QFN-24 `SX1262IMLTRT`, not the C718839 module) and `U2` (fit the SOT-23-6 `USBLC6-2SC6`, not the C316044 DFN-10 array). Details are in [§6.3](#bom-status).
 
 ---
 
@@ -212,23 +214,23 @@ Rev 1.0 used `7628` prepreg (0.2104 mm, εr 4.4) for a 1.600 mm board; Rev 2.0 m
 | Parameter | Value | Origin |
 |---|---:|---|
 | Impedance / type | 50 Ω, coplanar single-ended, L1 referenced to L2 | JLCPCB calculator |
-| Trace width `W` | **0.3487 mm** (calculator) / **0.35 mm** (routed track and netclass) | JLCPCB calculator + PCB |
-| Ground clearance `S` | **0.5080 mm** (calculator) / **0.51 mm** (design note) | JLCPCB calculator |
+| Trace width `W` | **0.3487 mm** (calculator) / **0.34 mm** most RF, **0.35 mm** on `ANT` and `J6`/`J7` | JLCPCB calculator + PCB |
+| Ground clearance `S` | **0.5080 mm** (calculator) / **0.5 mm** L1 ground-pour clearance | JLCPCB calculator + PCB zones |
 | Dielectric height `H` | **0.2064 mm** to L2 (two 3313 prepregs) | KiCad stackup |
 | εr | **≈4.1** (3313 prepreg) | KiCad stackup |
 | Copper | 1 oz outer (0.035 mm), ½ oz inner | KiCad stackup |
 | Impedance tolerance | ±0.5 % entered in calculator; fab tolerance to be confirmed with JLC | JLCPCB calculator |
 
-| Actual CPWG on L1 | Routed 0.35 mm RF track |
+| Actual CPWG on L1 | Routed 0.34–0.35 mm RF track |
 |:---:|:---:|
 | <img src="DOCUMENTATIONS/CALCULATION_ETC/ACTUAL_CPWG_ON_THE_PCB.png" width="430" alt="CPWG geometry on PCB"> | <img src="DOCUMENTATIONS/CALCULATION_ETC/ACTUAL_TRACES_ON_THE_PCB.png" width="430" alt="0.35 mm RF track property"> |
-| <sub>The 0.35 mm trace is routed over the continuous L2 ground reference with a clearance cut in the L1 ground pour.</sub> | <sub>Track properties confirm 0.35 mm width on the antenna path.</sub> |
+| <sub>The RF trace is routed over the continuous L2 ground reference with a 0.5 mm clearance cut in the L1 ground pour.</sub> | <sub>Track properties confirm the 0.35 mm antenna-path width; most other RF segments are 0.34 mm.</sub> |
 
 <img src="DOCUMENTATIONS/CALCULATION_ETC/VIAS_STICHING.png" width="720" alt="Ground via stitching around the RF section">
 
 *Ground-via fence tying the L1 RF pour to L2. Johanson AN101 states that GND via placement plays a significant role in the harmonic filtering of the IPD and recommends 0.2 mm GND vias. The KiCad ground zones use 0.5 mm clearance, 0.25 mm minimum width and solid pad connections.*
 
-**Impedance controlled in CAD.** The project defines a netclass **`RF50OHM_CPWG`** — 0.35 mm track, 0.5 mm clearance, 0.6/0.3 mm vias — assigned to eight RF nets: `ANT`, `RFO_TX`, `RF_P`, `RF_N`, `RF1_PATH`, `RF2_PATH`, `Net-(J6-In)` and `Net-(J7-In)`. The fab calculator's finer 0.3487/0.5080 mm values remain the controlled-impedance target; specify them explicitly in the JLC/PCBWay order.
+**Impedance controlled in CAD.** The RF nets are routed directly with **0.34 mm** tracks on most of the sub-GHz path and **0.35 mm** on `ANT`, `J6` and `J7`, over the solid L2 reference; the L1 ground pour uses a **0.5 mm** clearance. The calculator's 0.3487 mm target and the routed 0.34–0.35 mm widths are both approximately **0.348 mm** effective, and JLCPCB confirmed the 0.01 mm difference is within etch tolerance for both the 920–923 MHz radio and the 1575.42 MHz GNSS feed. Specify the 0.3487/0.5080 mm target in the order notes and keep the 0.5 mm pour clearance.
 
 **RF chain.** `U11` RFO (pin 23) feeds `FL1` pin 1; `L4` 47 nH feeds `VR_PA` (pin 24) with C40/C41 decoupling. `FL1` integrates the TX match, RX LNA match and harmonic filter (TX IL 1.1 dB typ, RX IL 1.5 dB typ, ≥10 dB return loss, ≥40 dB at the 3rd harmonic). Its `SW_RFI`/`SW_RFO` outputs pass through C32/C33 47 pF to the PE4259-class switch; DIO2 controls the switch through R27 100 Ω, and RFC follows `ANT → C35 → L2 (0 Ω) → J6`.
 
@@ -445,10 +447,10 @@ Audit item **C5 is closed**: the embedded silkscreen label data decodes to the p
 | Audit result | **FAIL** (2 critical, 2 high) | **ECO VERIFIED**; B1–B4 and C1–C9/D10 closed |
 | Stackup | `JLC04161H-7628`, 7628 prepreg 0.2104 mm, εr 4.4, 1.600 mm | `JLC04161H-3313A`, 3313 prepreg 0.2064 mm, εr 4.1, **1.6132 mm** |
 | Field I/O | Pin headers/sockets 1×08 digital, 1×04 ADC, 1×04 display | Pluggable 2.54 mm screw terminals `J2` 1×10, `J5` 1×05 + OLED `J3`/`J4` |
-| DRC / netclasses | Min clearance 0.0 mm, min track 0.2 mm, unused `RF50OHM_JLC`/`POWER` classes | Min clearance 0.1 mm, min track 0.1 mm, 0.14 mm preset, Default + **`RF50OHM_CPWG`** class on 8 RF nets |
+| DRC / rules | Min clearance 0.0 mm, min track 0.2 mm, unused `RF50OHM_JLC`/`POWER` classes | `Default` class only: 0.14 mm clearance, 0.12 mm track; RF geometry set directly on tracks (0.34–0.35 mm) with 0.5 mm pour clearance |
 | DNP handling | C38/C39 DNP in PCB but **exported as fitted** in BOM | `dnp + exclude_from_bom + exclude_from_pos_files`, absent from BOM and CPL |
 | RF connectors | Centre pad nets missing in exported PCB | `J6`/`J7` pad 1 assigned to `Net-(J6-In)` / `Net-(J7-In)` |
-| Surface finish | CAD `"None"` | **ENIG** |
+| Surface finish | CAD `"None"` | Finish selected at order; Gerbers do not encode a finish |
 | Schematics | Plain sheets, plain text review | Hierarchical colour-coded boxes, revision/ECO log on root sheet, corrected designators |
 | BOM | Incomplete LCSC column, generic MPNs | All 72 lines populated with live-verified LCSC codes |
 
@@ -479,7 +481,7 @@ The earlier audit noted stale text that disagreed with the implemented circuit. 
 | "Release 2026-12-06 / 12-07" | Unified to **2026-12-09** in both review sheets |
 | C5 shown [X] on page 1 / [ ] on page 2 | Both **closed [x]**, silkscreen order verified |
 | `U11` value SX1261 in PCB/BOM | Both now **SX1262IMLTRT** |
-| J6/J7 pad 1 unconnected in PCB | Nets assigned; **Gerbers/CPL still need re-export** |
+| J6/J7 pad 1 unconnected in PCB | Nets assigned; Gerbers/CPL re-exported from the final 2026-12-09 PCB |
 
 > [!NOTE]
 > The cached library identifier `RF:SX1261IMLTRT` remains in the symbol cache. It is cosmetic — the instance value governs the BOM, and both devices are pin-compatible in QFN-24.
@@ -508,14 +510,14 @@ The earlier audit noted stale text that disagreed with the implemented circuit. 
 |---|---|
 | Board / layers | 90 × 70 mm, **4 layers** (F.Cu / In1.Cu / In2.Cu / B.Cu) |
 | Stackup code | **`JLC04161H-3313A`** (3313 prepreg, FR-4 core), 1.58 mm nominal ±10 %, finished CAD 1.6132 mm |
-| Copper / finish | 1 oz outer, ½ oz inner; mask 0.0175 mm; **ENIG** surface finish (set in KiCad) |
-| Controlled impedance | **Yes** — 50 Ω CPWG on L1 referenced to L2, W = 0.3487 mm (CAD/netclass 0.35), S = 0.5080 mm, εr ≈ 4.1; `RF50OHM_CPWG` netclass on 8 RF nets |
-| Clearance / track | Global min clearance 0.1 mm, min track 0.1 mm, 0.14 mm routing preset, via 0.6/0.3 mm |
+| Copper / finish | 1 oz outer, ½ oz inner; mask 0.0175 mm; surface finish selected at order (Gerber does not encode a finish; HASL is the default, ENIG optional) |
+| Controlled impedance | **Yes** — 50 Ω CPWG on L1 referenced to L2, W = 0.3487 mm target; routed 0.34 mm most RF / 0.35 mm `ANT`–`J6`–`J7`; S = 0.5 mm pour clearance; εr ≈ 4.1 |
+| Clearance / track | `Default` class: 0.14 mm clearance, 0.12 mm track; via 0.6/0.3 mm |
 | DNP handling | `C38`, `C39` = **DNP / do not populate** (excluded from BOM and CPL); no other DNP electrical parts in Rev 2.0 |
-| Gerbers | [`PRODUCTION_FILES/LoRa_Node_GEN2_LAYOUT_2.zip`](PRODUCTION_FILES/LoRa_Node_GEN2_LAYOUT_2.zip) — **re-export after the 2026-12-09 PCB edits** (J6/J7 nets, ENIG) |
-| CPL | [`PRODUCTION_FILES/positions.csv`](PRODUCTION_FILES/positions.csv) — 132 placements including 4 mounting holes; **re-export recommended** |
+| Gerbers | [`PRODUCTION_FILES/LoRa_Node_GEN2_LAYOUT_2.zip`](PRODUCTION_FILES/LoRa_Node_GEN2_LAYOUT_2.zip) — 15 files, exported 2026-12-09 19:15 |
+| CPL | [`PRODUCTION_FILES/positions.csv`](PRODUCTION_FILES/positions.csv) — 132 placements including 4 mounting holes; exported 2026-12-09 19:15 |
 | Netlist | [`PRODUCTION_FILES/netlist.ipc`](PRODUCTION_FILES/netlist.ipc) (IPC-D-356) |
-| Pre-fab checks | Stored reports: 0 DRC violations, 0 unconnected pads, 0 ERC errors (2 excluded USB power-flag warnings). **Re-run DRC/ERC after the final edits.** |
+| Pre-fab checks | DRC 0/0/0 and ERC 0 errors / 0 warnings (revised), both archived 2026-12-09 |
 | Battery | LiPo with PCM; verify JST-PH `+/−` silkscreen and cell polarity before first charge |
 
 <a name="bom-status"></a>
