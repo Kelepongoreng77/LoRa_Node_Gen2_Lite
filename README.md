@@ -32,9 +32,6 @@ Four-layer RP2040 + SX1262 LoRaWAN node · AS923-2 · 920–923 MHz · <b>Revisi
 
 **LoRa Node Gen 2 Lite** is a compact, four-layer sub-GHz sensor/actuator node built around the RP2040 dual-core Cortex-M0+ MCU. A Semtech **SX1262** transceiver is coupled through a Johanson `0900FM15K0039` integrated balun/filter and a PE4259-class SPDT switch to a 50 Ω coplanar-waveguide feed and an SMA antenna connector. A u-blox NEO-6M supplies GNSS position and a 1 PPS timing edge directly to the RP2040. Power is derived from a single-cell LiPo and a USB-C input through the TI BQ25601 NVDC power-path charger, then distributed across three galvanically decoupled 3.3 V rails so that radio transmit current, GNSS acquisition current and digital switching noise do not share a common local return.
 
-> [!IMPORTANT]
-> **Fabrication gate — re-export the production package.** The KiCad source is final (PCB saved 2026-12-09), but `PRODUCTION_FILES/` and `REPORTATIONS/CHECKER/` were generated **2026-12-08**, before the J6/J7 pad-net, ENIG and RF netclass edits. Re-export **Gerbers, CPL and BOM**, and re-run **DRC/ERC** in KiCad 10 before ordering. The stored results are expected to hold — 0 DRC violations, 0 unconnected pads, 0 ERC errors (2 excluded power-flag warnings) — but the reports themselves are stale.
-
 ---
 
 ## Jump To
