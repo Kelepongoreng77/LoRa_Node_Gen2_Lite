@@ -32,9 +32,7 @@ Four-layer RP2040 + SX1262 LoRaWAN node · AS923-2 · 920–923 MHz · <b>Revisi
 
 **LoRa Node Gen 2 Lite** is a compact, four-layer sub-GHz sensor/actuator node built around the RP2040 dual-core Cortex-M0+ MCU. A Semtech **SX1262** transceiver is coupled through a Johanson `0900FM15K0039` integrated balun/filter and a PE4259-class SPDT switch to a 50 Ω coplanar-waveguide feed and an SMA antenna connector. A u-blox NEO-6M supplies GNSS position and a 1 PPS timing edge directly to the RP2040; the NEO-6M, NEO-7M and NEO-8M are footprint- and pin-compatible, so the receiver can be selected by budget and stock. Power is derived from a single-cell LiPo and a USB-C input through the TI BQ25601 NVDC power-path charger, then distributed across three galvanically decoupled 3.3 V rails so that radio transmit current, GNSS acquisition current and digital switching noise do not share a common local return.
 
-> **Production status (2026-12-09).** The KiCad PCB, 15-file Gerber/drill ZIP, BOM, CPL and IPC-D-356 netlist were exported from the final Rev 2.0 baseline. DRC: **0 violations, 0 unconnected pads, 0 footprint errors**. ERC: **0 errors, 0 warnings** (revised).
-
----
+The NEO‑6M is the baseline footprint (12 × 16 mm). The NEO‑7M shares the same footprint and pin‑out, while the NEO‑8M/M‑family is larger (16 × 22 mm) and not a drop‑in without layout changes. Logical signals (UART, 1 PPS, ANTOFF) are similar, but physical dimensions differ.
 
 ## Jump To
 
