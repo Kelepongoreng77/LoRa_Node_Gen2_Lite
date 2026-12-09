@@ -65,7 +65,7 @@ The NEO‑6M is the baseline footprint (12 × 16 mm). The NEO‑7M shares 
 | **Display** | 0.96″ 3.3 V I²C OLED on 1×04 header/socket pair (`J3`/`J4`) |
 | **BOM** | **72 lines · 128 BOM placements · 64 unique LCSC codes** (CPL adds 4 mounting holes) |
 | **CAD** | KiCad 10 · schematics `20260306` · PCB `20260206` |
-| **Design authority** | Maulana Farizki · independent audit *Functional Review (A–E)_REV1_REVIEW* |
+| **Design authority** | Maulana Farizki · Audit: Mentor Engineer - Richard (*Functional Review* closed) |
 
 | Release status | State |
 |---|---|
